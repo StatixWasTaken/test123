@@ -1,0 +1,62 @@
+.ropro-randomizer-info-button:hover .ropro-randomizer-tooltip {
+  display: block!important;
+}
+
+.ropro-all-experiences-list-container .horizontal-scroller {
+  position: relative;
+}
+
+body.light-theme .ropro-all-experiences-title h3 {
+  color: #272930 !important;
+}
+
+body.dark-theme .ropro-all-experiences-title h3 {
+  color: #FFFFFF !important;
+}
+
+body.light-theme .ropro-all-experiences-shuffle {
+  border: 1px solid rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-theme .ropro-all-experiences-shuffle {
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+body.light-theme .ropro-shuffle-button-icon {
+  filter: none;
+}
+
+body.dark-theme .ropro-shuffle-button-icon {
+  filter: invert(1);
+}
+
+.games-page-container .scroller .spacer {
+  background-color: inherit !important;
+}
+
+.ropro-all-experiences-list-container .ropro-all-experiences-game-cards {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.ropro-all-experiences-list-container .ropro-all-experiences-game-cards {
+  padding-left: 4px;
+}
+
+.ropro-all-experiences-list-container .horizontal-scroll-window,
+.ropro-all-experiences-list-container .horizontally-scrollable {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.ropro-all-experiences-list-container .ropro-experiences-loading-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}

@@ -1,0 +1,393 @@
+.ropro-featured-badge {
+	cursor: pointer;
+	width: auto!important;
+}
+
+.ropro-featured-badge img {
+	float:right;
+}
+
+.ropro-featured-badge .ropro-featured-badge-info {
+	width: 0px!important;
+	overflow: hidden;
+	transition: width 0.2s;
+}
+
+.ropro-featured-badge:hover .ropro-featured-badge-info {
+	width: 165px!important;
+	transition: width 0.2s;
+}
+
+.rolilike:hover{
+	content: url(chrome-extension://__MSG_@@extension_id__/images/like2.png);
+}
+.ropro-user-info:hover .ropro-info-card{
+	display:block!important;
+}
+
+#reputationDiv {
+	padding-top: 6px;
+	padding-bottom: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+	text-align: left !important;
+}
+
+#reputationDiv > .ropro-verification-prompt {
+	justify-content: flex-start;
+	text-align: left;
+	font-size: 13px;
+}
+
+#reputationDiv > .ropro-verification-prompt button.ropro-verification-prompt-button {
+	font-size: 13px;
+	padding: 3px 10px;
+}
+
+#reputationDiv > #valueLink,
+#reputationDiv > #reputationLikeButton,
+#reputationDiv > #discordLink {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+	vertical-align: top;
+}
+
+
+body.light-theme .ropro-profile-chip {
+	--ropro-profile-chip-fallback-emphasis: #202227;
+	--ropro-profile-chip-fallback-muted: #6a6f81;
+	--ropro-profile-chip-fallback-surface: rgba(27, 37, 75, 0.12);
+}
+
+body.dark-theme .ropro-profile-chip {
+	--ropro-profile-chip-fallback-emphasis: #f7f7f8;
+	--ropro-profile-chip-fallback-muted: #bcbec8;
+	--ropro-profile-chip-fallback-surface: rgba(208, 217, 251, 0.12);
+}
+
+.ropro-profile-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	box-sizing: border-box;
+	height: 24px;
+	margin-right: 5px;
+	padding: 0 10px 0 8px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 24px;
+	font-variant-numeric: tabular-nums;
+	text-decoration: none;
+	cursor: pointer;
+	user-select: none;
+}
+
+.ropro-profile-chip:hover,
+.ropro-profile-chip:focus {
+	text-decoration: none;
+}
+
+.ropro-profile-chip:focus-visible {
+	outline: 2px solid var(--color-content-emphasis, var(--ropro-profile-chip-fallback-emphasis));
+	outline-offset: 2px;
+}
+
+.ropro-profile-chip-rolimons,
+.ropro-profile-chip-rolimons:focus {
+	background: #0084dd;
+	color: #fff;
+}
+
+.ropro-profile-chip-rolimons:hover {
+	background: #0076c7;
+	color: #fff;
+}
+
+.ropro-profile-chip-discord {
+	background: #5865f2;
+	color: #fff;
+	cursor: auto;
+	user-select: text;
+}
+
+.ropro-profile-chip-reputation,
+.ropro-profile-chip-reputation:hover,
+.ropro-profile-chip-reputation:focus {
+	background: var(--color-shift-300, var(--ropro-profile-chip-fallback-surface));
+	color: var(--color-content-emphasis, var(--ropro-profile-chip-fallback-emphasis));
+}
+
+body.light-theme .ropro-profile-chip-reputation:hover {
+	background: rgba(27, 37, 75, 0.2);
+}
+
+body.dark-theme .ropro-profile-chip-reputation:hover {
+	background: rgba(208, 217, 251, 0.2);
+}
+
+.ropro-profile-chip-icon {
+	flex: none;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.ropro-profile-chip-icon-rolimons {
+	width: 11px;
+	height: 14px;
+	-webkit-mask-image: url(chrome-extension://__MSG_@@extension_id__/images/rolimons.svg);
+	mask-image: url(chrome-extension://__MSG_@@extension_id__/images/rolimons.svg);
+}
+
+.ropro-profile-chip-icon-discord {
+	width: 16px;
+	height: 12px;
+	-webkit-mask-image: url(chrome-extension://__MSG_@@extension_id__/images/discord.svg);
+	mask-image: url(chrome-extension://__MSG_@@extension_id__/images/discord.svg);
+}
+
+.ropro-profile-chip-icon-reputation {
+	width: 16px;
+	height: 16px;
+	color: var(--color-content-muted, var(--ropro-profile-chip-fallback-muted));
+	-webkit-mask-image: url(chrome-extension://__MSG_@@extension_id__/images/reputation.svg);
+	mask-image: url(chrome-extension://__MSG_@@extension_id__/images/reputation.svg);
+	-webkit-mask-size: 200% 100%;
+	mask-size: 200% 100%;
+	-webkit-mask-position: 0% 0;
+	mask-position: 0% 0;
+	transition: -webkit-mask-position 0s linear 110ms, mask-position 0s linear 110ms, color 0s linear 110ms;
+}
+
+.ropro-profile-chip-reputation[liked="true"] .ropro-profile-chip-icon-reputation {
+	color: var(--color-content-emphasis, var(--ropro-profile-chip-fallback-emphasis));
+	-webkit-mask-position: 100% 0;
+	mask-position: 100% 0;
+}
+
+body.ropro-profile-theme-active .ropro-profile-chip-reputation,
+body.ropro-profile-theme-active .ropro-profile-chip-reputation:focus {
+	background: #262b30;
+	color: #f7f7f8;
+}
+
+body.ropro-profile-theme-active .ropro-profile-chip-reputation:hover {
+	background: #353b42;
+	color: #f7f7f8;
+}
+
+body.ropro-profile-theme-active .ropro-profile-chip-icon-reputation {
+	color: #bcbec8;
+}
+
+body.ropro-profile-theme-active .ropro-profile-chip-reputation[liked="true"] .ropro-profile-chip-icon-reputation {
+	color: #f7f7f8;
+}
+
+.ropro-profile-chip-reputation[data-ropro-own-profile="true"] {
+	cursor: default;
+}
+
+body.light-theme .ropro-profile-chip-reputation[data-ropro-own-profile="true"]:hover,
+body.dark-theme .ropro-profile-chip-reputation[data-ropro-own-profile="true"]:hover {
+	background: var(--color-shift-300, var(--ropro-profile-chip-fallback-surface));
+}
+
+body.ropro-profile-theme-active .ropro-profile-chip-reputation[data-ropro-own-profile="true"]:hover {
+	background: #262b30;
+}
+
+.ropro-profile-chip-reputation.ropro-profile-chip-animating .ropro-profile-chip-icon-reputation {
+	animation: ropro-reputation-pop 280ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes ropro-reputation-pop {
+	0% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(0.55);
+	}
+	75% {
+		transform: scale(1.18);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+.ropro-profile-chip-spinner {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: -1px;
+	animation: ropro-profile-chip-spin 0.8s linear infinite;
+}
+
+@keyframes ropro-profile-chip-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ropro-profile-chip-icon-reputation,
+	.ropro-profile-chip-reputation.ropro-profile-chip-animating .ropro-profile-chip-icon-reputation {
+		transition: none;
+		animation: none;
+	}
+
+	.ropro-profile-chip-spinner {
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.ropro-profile-chip-icon {
+		forced-color-adjust: none;
+		background-color: CanvasText;
+	}
+}
+
+.ropro-profile-mutual-fallback-link {
+	display: inline-flex;
+	align-items: center;
+	margin-top: 6px;
+	margin-right: 8px;
+	font-weight: 600;
+}
+
+.ropro-last-online-header-line {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	clear: both;
+	width: 100%;
+	gap: 6px;
+	margin-top: 10px;
+	font-size: 12px;
+	line-height: 1.35;
+}
+
+.ropro-last-online-header-label {
+	font-weight: 700;
+	font-size: 13px;
+	opacity: 1;
+	color: var(--color-content-emphasis, #11181C);
+}
+
+.ropro-last-online-header-value {
+	font-weight: 700;
+	color: var(--color-content-emphasis, #11181C);
+}
+
+body.dark-theme .ropro-last-online-header-label,
+body.dark-theme .ropro-last-online-header-value,
+.dark-theme .ropro-last-online-header-label,
+.dark-theme .ropro-last-online-header-value {
+	color: var(--color-content-emphasis, #F5F7FA);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.ropro-last-online-header-hidden .ropro-last-online-header-value {
+	opacity: 0.75;
+	font-style: italic;
+}
+
+.ropro-offline .icon-offline-outer {
+	transition: all 0.25s;
+}
+
+.ropro-offline .ropro-offline-text {
+	width: 0px!important;
+	opacity: 0;
+	transition: all 0.2s;
+}
+
+.ropro-offline:hover .icon-offline-outer {
+	width: 150px!important;
+	transition: all 0.25s;
+	margin-right: -50px!important;
+}
+
+.ropro-offline:hover .icon-offline-inner {
+	width: 133.5px!important;
+	transform: scaleY(1.5) scaleX(1.05);
+	transition: all 0.25s;
+}
+
+.ropro-offline:hover .ropro-offline-text {
+	width: 133px!important;
+	text-align: center;
+	opacity: 1;
+	transition: all 0.25s;
+}
+
+.ropro-egg-collection-li:hover .ropro-animated-icon1 {
+	animation:shake1 0.3s ease-out;
+}
+
+.ropro-egg-collection-li:hover .ropro-animated-icon2 {
+	animation:jump1 0.4s ease-out;
+}
+
+@keyframes shake1 {
+	0% {
+		transform:rotate(0deg);
+	}
+	33% {
+		transform:rotate(15deg);
+	}
+	66% {
+		transform:rotate(-15deg);
+	}
+	100% {
+		transform:rotate(0deg);
+	}
+}
+
+@keyframes shake2 {
+	0% {
+		transform:rotate(0deg);
+	}
+	33% {
+		transform:rotate(-15deg);
+	}
+	66% {
+		transform:rotate(15deg);
+	}
+	100% {
+		transform:rotate(0deg);
+	}
+}
+
+@keyframes jump1 {
+	0% {
+		transform:translateY(0px);
+	}
+	25% {
+		transform:translateY(-30px);
+	}
+	50% {
+		transform:translateY(0px);
+	}
+	75% {
+		transform:translateY(-20px);
+	}
+	100% {
+		transform:translateY(0px);
+	}
+}

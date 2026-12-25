@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": 2,
+  "sourceOfTruth": "chrome_extension/background.js:defaultSettings",
+  "notes": [
+    "This file is the canonical list of extension feature/settings keys.",
+    "Update this file when adding/removing settings or changing options wiring.",
+    "The parity test enforces alignment with background defaults and options UI wiring.",
+    "Every user-visible feature must have an evidence block with testUrls, selectors, and testNotes.",
+    "Evidence blocks capture runtime-only knowledge (Roblox URLs, injected DOM) that code reading cannot provide."
+  ],
+  "settings": [
+    {
+      "key": "animatedProfileThemes",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "animatedProfileThemes"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/TEST_ACCOUNT_ID/profile", "https://www.roblox.com/themes"],
+        "selectors": ["#roproThemeFrame", "#roproThemeBackdropFrame", "#video-upgrade-button"],
+        "testNotes": "Enables video/animated themes on profile pages. Theme frame is an iframe sourced from api.ropro.io/themeFrameVideo.php. Requires a profile theme to be set. Use the profile of your own signed-in test account, with a profile theme set. On /themes, the #video-upgrade-button Upgrade to Plus or Rex button starts hidden and shows only for a Free account."
+      }
+    },
+    {
+      "key": "autoDecline",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "autoDecline"
+      },
+      "evidence": {
+        "testUrls": [],
+        "selectors": [],
+        "testNotes": "Background-only behavior triggered by trade alarms. Auto-declines inbound trades below the decline threshold. No DOM injection; runs entirely in background.js via trade polling."
+      }
+    },
+    {
+      "key": "autoDeclineTradeBots",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "autoDeclineTradeBots"
+      },
+      "evidence": {
+        "testUrls": [],
+        "selectors": [],
+        "testNotes": "Background-only behavior. Auto-declines trades from suspected trade bots. No DOM injection; runs in background.js trade polling loop."
+      }
+    },
+    {
+      "key": "avatarEditorChanges",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "avatarEditorChanges"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/my/avatar"],
+        "selectors": ["#redrawAvatar", "#wearingContainer", ".ropro-avatar-menu", ".ropro-avatar-action-btn", ".ropro-avatar-redraw-btn"],
+        "testNotes": "ACTIVE despite previous maintenance-disabled label. Adds redraw button (#redrawAvatar), outfit cost display, wearing container (#wearingContainer), avatar menu (.ropro-avatar-menu), and action buttons to the avatar editor page. All selectors confirmed present in browser (28 ropro elements on /my/avatar)."
+      }
+    },
+    {
+      "key": "cancelThreshold",
+      "defaultValue": 50,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "number_input",
+        "elementId": "cancelThreshold"
+      },
+      "evidence": {
+        "testUrls": [],
+        "selectors": [],
+        "testNotes": "Numeric config value for auto-cancel threshold percentage. No DOM injection; used by background.js trade processing."
+      }
+    },
+    {
+      "key": "declineThreshold",
+      "defaultValue": 50,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "number_input",
+        "elementId": "declineThreshold"
+      },
+      "evidence": {
+        "testUrls": [],
+        "selectors": [],
+        "testNotes": "Numeric config value for auto-decline threshold percentage. No DOM injection; used by background.js trade processing."
+      }
+    },
+    {
+      "key": "embeddedRolimonsItemLink",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "embeddedRolimonsItemLink"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "https://www.roblox.com/bundles/213249000290945/Catching-Snowflakes", "https://www.roblox.com/trades"],
+        "selectors": ["#roliLink", ".ropro-item-page-value-demand-row a[href*='rolimons.com']", ".ropro-rolimons-icon", ".ropro-trade-offer-rolimons-link"],
+        "testNotes": "Adds the Rolimons link icon (#roliLink) after the item name on catalog and bundle item pages. The icon waits until Roblox shows the item name. It also shows when itemPageValueDemand and projectedWarningItemPage are off. With itemPageValueDemand on, the Value and Demand rows hold 4 more links to the Rolimons item page. With this setting off, the item page has no link to rolimons.com, and the rows keep the Rolimons logo without a link. On trade pages, the setting adds inline item links (.ropro-rolimons-icon)."
+      }
+    },
+    {
+      "key": "embeddedRolimonsUserLink",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "embeddedRolimonsUserLink"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-rolimons-icon", "[data-ropro-rolimons-user-link-added]"],
+        "testNotes": "Adds Rolimons user profile links next to trader names on trade pages."
+      }
+    },
+    {
+      "key": "experienceQuickPlay",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "experienceQuickPlay"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/charts", "https://www.roblox.com/home"],
+        "selectors": [".ropro-card-quick-play", ".ropro-card-quick-play-button", ".ropro-card-quick-play-options", ".ropro-quick-play-tile-buttons"],
+        "testNotes": "Hover a game card thumbnail on home, charts, or a game page. Each card thumbnail gets .ropro-card-quick-play before the hover. .ropro-card-quick-play-options shows only after the hover. It holds a link to the game page that ends in #ropro-quick-play. With randomServer on, it also holds .ropro-card-random-play-button, a link that ends in #ropro-random-server. With randomServer off, Quick Play takes the right slot. Test in English and in one other Roblox language, for example Polski. With Polski, Roblox starts each card link with /pl/games/. The RoPro links have no language part. A click on Quick Play starts the Roblox client. Without a hover, the overlay has visibility: hidden, so the Tab key skips its links and buttons. A Popular Today card holds the hidden overlay from the page load. Roblox gives part of its accounts another game tile on Charts ([data-testid=\"sdui-game-tile\"]). This tile gets no RoPro class. A hover shows the buttons in .ropro-quick-play-tile-buttons, a RoPro node in <body>, on the bottom right of the tile picture, and the picture gets data-ropro-quick-play-anchor. A tile at the edge of a row gets the buttons only when the whole button area is in view. A button with keyboard focus keeps its tile. A music tile gets no buttons. Test Charts with an account of each design."
+      }
+    },
+    {
+      "key": "experienceQuickSearch",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "experienceQuickSearch"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home"],
+        "selectors": [".ropro-quick-game-search"],
+        "testNotes": "Interaction-triggered: .ropro-quick-game-search only appears AFTER the user types in the navbar search bar (#navbar-search-input). Not present on page load. To test: type a game name, wait for API response, then check for selector in dropdown. The row has a Quick Play button, #ropro-quick-play-button. With randomServer on, it also has a Random Server button, #ropro-quick-random-server-button."
+      }
+    },
+    {
+      "key": "genreFilters",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "genreFilters"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/charts", "https://www.roblox.com/genre-search"],
+        "selectors": ["#roproGenreFiltersStyles", "#roproGenreFilter", "#roproSubgenreFilter", "#roproGenreSortFilter", ".ropro-genre-filters-container", ".ropro-genre-filter-host", ".ropro-genre-filter-select", ".ropro-genre-filter-search-btn"],
+        "testNotes": "On Charts, the bar \"RoPro Genre Search\" shows after the Roblox filters. It has genre, subgenre, and sort drop-downs and a Search button. The html element gets data-ropro-genre-filters-mounted=true. Press Tab to move to a drop-down: its pill shows the focus ring of the Search button (blue in Light, white in Dark). Click a chart title, and then press Back: the bar comes back. A search opens /genre-search with the results. With the setting off, /genre-search shows the Roblox 404 page."
+      }
+    },
+    {
+      "key": "globalThemes",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "themes_page_managed",
+        "elementId": null
+      },
+      "evidence": {
+        "testUrls": [
+          "https://www.roblox.com/themes",
+          "https://www.roblox.com/home",
+          "https://www.roblox.com/communities/8882189/RoPro-Official",
+          "https://www.roblox.com/catalog",
+          "https://www.roblox.com/my/messages",
+          "https://www.roblox.com/upgrades/robux",
+          "https://www.roblox.com/users/profile/edit",
+          "https://create.roblox.com/dashboard/creations",
+          "https://en.help.roblox.com/hc/en-us/articles/203312880-General-Connection-Problems",
+          "https://devforum.roblox.com/t/is-ropro-safe-to-use/3758385",
+          "https://authorize.roblox.com/",
+          "https://about.roblox.com/"
+        ],
+        "selectors": [
+          "#roproThemeFrame",
+          "#roproCreateHubThemeStyles",
+          "#roproFallbackHostThemeStyles",
+          "body > main > .container",
+          "#main-outlet-wrapper.wrap",
+          ".MuiContainer-maxWidthLg[class*=\"-main\"]",
+          ".below-footer-outlet.footer-rbx-entrypoint",
+          "main#main-content",
+          "footer.footer",
+          "body footer[class*=\"-footer\"]",
+          ".ropro-theme-header",
+          ".ropro-theme-title",
+          ".ropro-theme-action-btn",
+          ".ropro-theme-card-selected"
+        ],
+        "testNotes": "The profile edit page (/users/profile/edit) gets the global theme. A user profile page (/users/{id}/profile) does not, because it shows the theme of that user. Managed via the RoPro Themes page. Open it with the RoPro Themes link in the Roblox sidebar (the link path is /themes on the Roblox host). Applies site-wide visual themes via #roproThemeFrame iframe. Requires RoPro extension. www.roblox.com anchors the iframe inside #container-main. On /communities pages at a window width of 992 px or more, #container-main gets 20 px left and right padding and a 112 px bottom padding; scroll to the bottom: the last row of the content stays above the footer. On /catalog, the sticky .catalog-header keeps an opaque surface in the color of #content, and its nested parts stay transparent. create.roblox.com falls back to document.body and injects #roproCreateHubThemeStyles. help/devforum/authorize/about.roblox.com fall back to document.body and inject #roproFallbackHostThemeStyles; html paints rgb(18, 18, 21) as iframe-failure fallback, html body is forced transparent so the iframe at z-index:-1 paints through. Content tile selectors (body > main > .container Zendesk, #main-outlet-wrapper.wrap Discourse, .MuiContainer-maxWidthLg OAuth) carry the dark content shell. Footer/main shell tile selectors (.below-footer-outlet.footer-rbx-entrypoint Discourse Roblox footer, main#main-content about marketing main, footer.footer about+help footer, body footer[class*=\"-footer\"] OAuth footer) keep link/copyright text readable on bright themes. Legacy v1 themes skip CSS injection entirely so their inline body color/image writes survive."
+      }
+    },
+    {
+      "key": "hideDeclinedNotifications",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "hideDeclinedNotifications"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [],
+        "testNotes": "Hides declined trade notifications from the trade list. Works by removing/hiding existing Roblox notification elements rather than injecting new DOM."
+      }
+    },
+    {
+      "key": "hideOutboundNotifications",
+      "defaultValue": false,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "hideOutboundNotifications"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [],
+        "testNotes": "Hides outbound trade notifications. Works by removing/hiding existing Roblox notification elements. Default off."
+      }
+    },
+    {
+      "key": "hidePrivateServers",
+      "defaultValue": false,
+      "options": {
+        "includedInSettingsPayload": false,
+        "controlType": "background_only",
+        "elementId": null
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": ["#roproPrivateServersToggleControl", "#roproPrivateServersToggleButton"],
+        "testNotes": "Open the game page, click the 'Servers' tab to load the private-servers section (Roblox's React 'Foundation' design under #running-game-instances-container). RoPro injects the toggle control as the first child of that container. Clicking roproPrivateServersToggleButton flips Hide/Show and persists hidePrivateServers; hiding sets data-ropro-ps-hidden=\"1\" on the private-server cards sub-block (CSS hides it). State self-heals across Servers↔About tab switches (React re-renders). No options.html row of its own — gated by privateServerToggleEnabled."
+      }
+    },
+    {
+      "key": "hideSerials",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "hideSerials"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [],
+        "testNotes": "Hides serial numbers on trade items. Works by hiding existing serial display elements rather than injecting new DOM."
+      }
+    },
+    {
+      "key": "hideTradeBots",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "hideTradeBots"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".trade-flag-div", "[data-ropro-trade-flag-inserted]"],
+        "testNotes": "Flags and optionally hides trades from suspected trade bots on the trades page."
+      }
+    },
+    {
+      "key": "itemInfoCard",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "itemInfoCard"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-trade-infocard-overlay", ".infocardbutton", ".ropro-item-card-graph-shell", ".tradeinfocard [data-ropro-verification-required] > .ropro-verification-prompt", "[data-ropro-card-line=\"info\"]"],
+        "testNotes": "Adds hover info cards with item graph/recent sales on trade items. Click the info button on a trade item to see the overlay. To get the unverified state, sign in to Roblox with a Plus or Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then, with every trade value setting off, the card shows the Roblox prices and the verify prompt in the Recent Sales panel. With a value setting on, the card button does not show, and #roproTradeVerificationNotice shows the verify prompt. Trade window test: on /trades, select an inbound trade and press Counter. Type part of an item name into the Roblox search of an inventory panel. Clear the search. Then go to the next page of the panel. After each step, each card in the panel shows the info-card button of its own item. Do not send the offer."
+      }
+    },
+    {
+      "key": "itemPageValueDemand",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "itemPageValueDemand"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "https://www.roblox.com/bundles/213249000290945/Catching-Snowflakes"],
+        "selectors": [".ropro-item-page-value-demand-row", ".ropro-item-page-value-row", ".ropro-item-page-demand-row"],
+        "testNotes": "Adds value and demand rows to the item detail section on catalog AND bundle (/bundles/{id}) item pages. Bundle pages share the same #item-details / .item-info-row-container DOM as catalog pages (verified live); value/demand rows appear only when RoPro has value data for the asset/bundle id. The logo and the value in each row link to the Rolimons item page only while embeddedRolimonsItemLink is on."
+      }
+    },
+    {
+      "key": "lastOnlinePrivacy",
+      "defaultValue": false,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "lastOnlinePrivacy"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/TEST_PROFILE_ID/profile"],
+        "selectors": ["#roproLastOnlineHeaderLine", "#roproLastOnlineHeaderValue", ".ropro-last-online-header-line"],
+        "testNotes": "Only renders when the viewed user is OFFLINE and has opted into lastOnlinePrivacy. Use a test profile that has the lastOnlinePrivacy setting on. Ask the maintainer for one. Will NOT appear if user is currently online or has no RoPro last-online data. Roblox's Trusted Friends label is a bare '• Trusted' span (no id/class) inside the same caption container as the username span; a body-scoped placement observer keeps RoPro's #reputationDiv and #roproLastOnlineHeaderLine BELOW native inline content so the label stays on the @username row. The line self-recovers within ~2s if removed and reappears without reload when the profile owner's presence drops (reversible presence hide)."
+      }
+    },
+    {
+      "key": "lastOnlineTimezone",
+      "defaultValue": "local",
+      "options": {
+        "includedInSettingsPayload": false,
+        "controlType": "background_only",
+        "elementId": null
+      }
+    },
+    {
+      "key": "linkedDiscord",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "linkedDiscord"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/TEST_ACCOUNT_ID/profile"],
+        "selectors": ["#discordLink", "#discordName", "#reputationDiv > .ropro-verification-prompt"],
+        "testNotes": "Shows linked Discord username on profile pages. The chip is plain text with no link and no click action. Age-gated (13+ required). Only visible if user has linked their Discord via RoPro. Use your own test account after you link a Discord account through RoPro. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then your own profile shows the verify prompt in #reputationDiv while this setting is on."
+      }
+    },
+    {
+      "key": "liveLikeDislikeFavoriteCounters",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "liveLikeDislikeFavoriteCounters"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": [],
+        "testNotes": "Updates existing Roblox like/dislike/favorite counters with live data. Modifies text content of existing elements rather than injecting new DOM. Check counter values updating in real-time."
+      }
+    },
+    {
+      "key": "livePlayers",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "livePlayers"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": [".ropro-live-stats", "[ropro-live-stats]"],
+        "testNotes": "Adds ropro-live-stats class and custom attribute to the player count element on game pages. Verified: .ropro-live-stats present with ropro-live-stats attribute containing live count. Every 15 s refresh starts from the shown number and counts to the new number in about 5 s, also with liveVisits off. The game tab needs window focus."
+      }
+    },
+    {
+      "key": "liveVisits",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "liveVisits"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": [".ropro-live-stats", "[ropro-live-stats]"],
+        "testNotes": "Adds ropro-live-stats class and custom attribute to the visits count element on game pages. Shares selector with livePlayers; check the second .ropro-live-stats element."
+      }
+    },
+    {
+      "key": "moreMutuals",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "moreMutuals"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/2207291/friends"],
+        "selectors": ["#roproMutualToolbar", "#roproMutualSearchInput", "#roproMutualPager", ".ropro-mutual-inline"],
+        "testNotes": "Adds search and pagination controls to the mutual friends list on the friends/connections page. Requires login. Roblox now titles this page 'Connections'. When a mutual read fails, the heading count is '—' and the list says 'Couldn't load.' (no zero). With this setting off, the Mutuals menu shows only Mutual Friends. After Followers, then Mutuals, then the browser Back button, the Roblox list shows again and only the Roblox tab looks active."
+      }
+    },
+    {
+      "key": "morePlaytimeSorts",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "morePlaytimeSorts"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home"],
+        "selectors": ["#timeDropdown"],
+        "testNotes": "Adds additional sort options (weekly, monthly, all time) to the playtime tracking dropdown on the home page. Requires playtimeTracking to be enabled."
+      }
+    },
+    {
+      "key": "moreTradePanel",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "moreTradePanel"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades?tab=Inbound"],
+        "selectors": [".ropro-trade-panel-plus-feature", "#filterTradesByItem", "#declineAllInboundLosses", "#declineProjectedInbounds", "[data-ropro-trade-filter-chip]", "#secondaryInfo > .ropro-verification-prompt"],
+        "testNotes": "Rex tier required. Open .ropro-trade-panel-launch above the trade list. Read the bulk controls without executing trade actions. Filter Trades By Item opens an item picker. A pick marks rows that do not match and adds a filter chip to #roproTradePanelTabButton. Clear the filter with the chip or Show All Trades. A tab change clears it. The #tradePanelUpgradeNow Upgrade to Rex button shows only for a tier denial (a Free or Plus account). It stays hidden for an unknown tier and for a Rex account with the toggle off. To get the unverified state, sign in to Roblox with a Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then each automation action shows the verify prompt in place of its result, declines no trade, and keeps the panel open."
+      }
+    },
+    {
+      "key": "mostPlayedGames",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "mostPlayedGames"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home"],
+        "selectors": ["#mostPlayedContainer"],
+        "testNotes": "Adds a 'Most Played' game carousel on the home page showing games sorted by personal playtime. Verified: #mostPlayedContainer present in browser."
+      }
+    },
+    {
+      "key": "mostRecentServer",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "mostRecentServer"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": ["#roproMostRecentServerContainer", "[data-ropro-recent-rejoin]"],
+        "testNotes": "Adds a 'Most Recent Server' card at the top of the server list if the user has recently played this game. Only appears if recent server data exists. The card has a Share button only while serverInviteLinks is on."
+      }
+    },
+    {
+      "key": "mutualFriends",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "mutualFriends"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/2207291/profile"],
+        "selectors": ["#roproMutualCountNode"],
+        "testNotes": "Adds mutual friend count badge to the profile header social section. Verified: #roproMutualCountNode present on profile pages. Zero mutuals shows 'Mutuals'. A failed mutual read shows '? Mutuals', and the badge still opens the Mutuals tab."
+      }
+    },
+    {
+      "key": "playtimeTracking",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "playtimeTracking"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home", "https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": ["#timeDropdown", "#mostPlayedContainer", "[data-ropro-playtime-render-token]", "#roproVerificationDialog"],
+        "testNotes": "Shows playtime stats on home page (time dropdown, most played carousel) and game pages (playtime for specific game). Verified: #timeDropdown and data-ropro-playtime-render-token present. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then the game-page line shows Verify User, and a click, Enter, or Space opens #roproVerificationDialog on the page."
+      }
+    },
+    {
+      "key": "popularToday",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "popularToday"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/charts"],
+        "selectors": [".ropro-all-experiences-list-container", ".ropro-all-experiences-title", ".ropro-popular-metric-icon"],
+        "testNotes": "On Charts, the row \"Popular Today Globally with RoPro Users\" shows after the third native list row (.games-list-container). On a Charts layout with no native list row, the row shows after the Roblox filters, about 30 s after the page load. Its cards show .ropro-popular-metric-icon. The heading is dark (#272930) in Light and white in Dark, also with a global theme on. The first card lines up with the heading. Click a chart title, for example \"Top Trending\", and then press Back. Roblox changes the page in place, and the same row comes back at the same place. With native list rows, it comes back after they load. With no native list row, it comes back when the Roblox filters show again. With this setting and \"Experience genre filters\" both off, a click on Charts from another Roblox page changes the page in place, with no full page load."
+      }
+    },
+    {
+      "key": "premiumServerCardInfo",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "premiumServerCardInfo"
+      },
+      "evidence": {
+        "testUrls": [
+          "https://www.roblox.com/games/189707/Natural-Disaster-Survival",
+          "https://www.roblox.com/games/920587237/Adopt-Me"
+        ],
+        "selectors": [
+          ".ropro-card-info-chip",
+          ".ropro-card-info-chip-icon",
+          ".ropro-card-info-tooltip",
+          ".ropro-card-region-logo",
+          ".ropro-region-brand-group"
+        ],
+        "testNotes": "Visual-gated by server_card_info_visibility (standard_tier, Plus upgrade). When toggle is on AND tier gate passes, every public-game-server card in the grid view shows: (a) a small RoPro logo (ropro_icon_small.png at 12x12 px) immediately before the word 'Location' on the ID line (a card whose server row has no city reads `Location: Unknown`, on RoPro-rendered and native Angular cards alike, so a card never looks half-decorated), and (b) an (i) icon at top-left of the card. Hover the (i) icon: tooltip reveals 4 rows — Version, Age, Location, Voice — with 'Unknown' for any null field. There is no Country row, because the server row in the response has no country field. When toggle is OFF: cards show ID-only, no logo, no (i) icon, but the city filter pipeline still runs (location chip + filtered card count unchanged). Verified in both body.dark-theme and body.light-theme."
+      }
+    },
+    {
+      "key": "premiumServerFilters",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "premiumServerFilters"
+      },
+      "evidence": {
+        "testUrls": [
+          "https://www.roblox.com/games/920587237/Adopt-Me",
+          "https://www.roblox.com/games/1818/Crossroads"
+        ],
+        "selectors": [
+          "#regionSelectorButton.ropro-region-chip-peer",
+          ".region-selector-label",
+          ".ropro-globe-modal iframe",
+          "[data-filter-key=\"oldest_servers\"]",
+          "[data-filter-key=\"newest_servers\"]",
+          "#premiumServerFilters",
+          ".premium_server_filters_modal",
+          "#roproServerVerificationModalContainer"
+        ],
+        "testNotes": "Visual-gated by server_premium_filters_visibility (standard_tier, Plus upgrade). The location chip and the Oldest/Newest chips render on game pages when the toggle is on, for every tier. The chip is #regionSelectorButton in the header, with class ropro-region-chip-peer. With serverFilters off, the page shows no chips, and a saved city does not filter the list. Its .region-selector-label text reads one of: 'Location: None Selected', 'Location: <city> (Preferred)', 'Location: <city> (Fallback)' with class ropro-region-chip-fallback, 'Location: <city> (No match)' with class ropro-region-chip-nomatch, 'Location: <city> (Filtering)' after a transient pin click, or 'Location: <city>' with no suffix and no modifier class while the verify prompt (#roproServerFilterVerificationPrompt) is in the server-list header. Unverified state: use a Roblox test account with Plus or Rex, and load the unpacked extension from a new folder path, so that its storage is empty. The tier read does not need verification, so the gate opens; a Free account gets 'locked' first. In that state a location chip click closes the globe and opens the verify modal #roproServerVerificationModalContainer with 'Verify your RoPro user to pick a server location.'. To see the 'Location: <city>' form, write preferredDatacenter as {location: 'Ashburn', lat: 39.0438, lon: -77.4874} to chrome.storage.sync from the service-worker console, then load the game page: the page applies the stored pick at load, gets the refusal, and shows the header prompt next to that label. Cities are the only pick class — the picker offers no regions. The preferred city persists in chrome.storage.sync.preferredDatacenter across page loads. Iframe loads within 2s. Roblox theme passes through (light/dark). Picker click round-trips: click chip -> globe opens -> pick a city pin -> chip updates -> filter refreshes. A game with no servers in the preferred city falls back to the nearest city with servers and the chip shows (Fallback). Oldest/Newest fire the correct sort_by to candidates_only. Single-player places show a disabled chip plus tooltip. #premiumServerFilters is the options.html toggle; .premium_server_filters_modal is the options.html feature-details modal (a class, not an id). When the gate is locked, a chip click opens the Plus upgrade modal only for a tier denial (a Free account). An unknown tier shows a notice that asks for a reload. With the toggle off, no account sees these chips, on any tier. With the game page open, turning the toggle off hides the chips at once, and turning it on again shows them. If the page loaded with the toggle off, the chips stay hidden until a reload, also after the toggle turns on in another tab."
+      }
+    },
+    {
+      "key": "privateServerToggleEnabled",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "privateServerToggleEnabled"
+      },
+      "evidence": {
+        "testUrls": ["chrome-extension://EXTID/options.html"],
+        "selectors": ["#privateServerToggleEnabled"],
+        "testNotes": "Master switch for the on-page Hide Private Servers button. When off, the button is not injected on game pages and hidePrivateServers is ignored at runtime."
+      }
+    },
+    {
+      "key": "profileThemes",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "themes_page_managed",
+        "elementId": null
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/TEST_ACCOUNT_ID/profile"],
+        "selectors": ["#roproThemeFrame", "#roproProfileThemePreinitStyle", "#editThemes", "#reputationDiv > .ropro-verification-prompt"],
+        "testNotes": "Applies profile-specific themes via iframe on profile pages. Managed via themes page. Verified: #roproProfileThemePreinitStyle present. Theme frame loads when theme is set. Use the profile of your own signed-in test account, with a profile theme set. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then your own profile shows the verify prompt in #reputationDiv while this setting is on."
+      }
+    },
+    {
+      "key": "profileThemeVisible",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "themes_page_managed",
+        "elementId": null
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/themes"],
+        "selectors": [".ropro-theme-visibility-btn-active", ".ropro-verification-prompt"],
+        "testNotes": "Toggle on themes page controlling whether your profile theme is visible to other users. Requires RoPro extension (page is extension-injected). To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then both theme grids show the verify prompt. Its button opens #roproVerificationDialog on the page. Save shows the prompt under the header."
+      }
+    },
+    {
+      "key": "profileValue",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "profileValue"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/2207291/profile"],
+        "selectors": ["#valueLink", "#valueAmount", "#reputationDiv"],
+        "testNotes": "Adds Rolimons value badge with link to profile header. Verified: #valueLink and #valueAmount present inside #reputationDiv on profile pages."
+      }
+    },
+    {
+      "key": "projectedWarningItemPage",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "projectedWarningItemPage"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "https://www.roblox.com/bundles/213249000290945/Catching-Snowflakes"],
+        "selectors": [".ropro-projected-badge"],
+        "testNotes": "Adds projected item warning badge on catalog AND bundle (/bundles/{id}) item pages for items with projected values. Only visible on items for which RoPro has projected value data."
+      }
+    },
+    {
+      "key": "quickCancel",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "quickCancel"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-quick-cancel-row", ".ropro-quick-cancel"],
+        "testNotes": "Adds quick cancel buttons inline on outbound trade rows in the trades page."
+      }
+    },
+    {
+      "key": "quickDecline",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "quickDecline"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-quick-decline-row", ".ropro-quick-decline"],
+        "testNotes": "Adds quick decline buttons inline on inbound trade rows. Verified: .ropro-quick-decline present on trades page."
+      }
+    },
+    {
+      "key": "quickItemSearch",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "quickItemSearch"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/catalog"],
+        "selectors": [".ropro-quick-item-search"],
+        "testNotes": "Rex tier required. Interaction-triggered: .ropro-quick-item-search only appears AFTER the user types in the navbar search bar. Not present on page load. To test: type an item name in navbar search, wait for API response, check for selector in dropdown. Requires Rex subscription on test account."
+      }
+    },
+    {
+      "key": "quickTradeResellers",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "quickTradeResellers"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/catalog/1365767/Valkyrie-Helm"],
+        "selectors": [],
+        "testNotes": "Currently maintenance-disabled. When active, adds quick trade buttons next to item resellers on catalog pages."
+      }
+    },
+    {
+      "key": "randomServer",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "randomServer"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": [".random-server-button", ".random-server-tooltip", "[data-ropro-random-server-bound]", "#randomGameModalContainer .modal-message[data-ropro-verification-required=\"true\"]"],
+        "testNotes": "Enable Random Server. Open the game page and wait for the Play button. The Random Server button appears to its right. The Tab key reaches Play first, then Random Server (Chrome 137 or later). Other game controls keep their own rows. Unverified state: load the unpacked extension from a new folder path, so that its storage is empty. Test with a city pick first, with a Roblox test account that has Plus or Rex (the pick needs the Plus gate), on a place where no Random Server click ran in the last 3 hours: write preferredDatacenter as {location: 'Ashburn', lat: 39.0438, lon: -77.4874} to chrome.storage.sync from the service-worker console, then load the game page. A click shows the verify prompt 'Verify your RoPro user to use Random Server.' in the modal and does not join; the modal stays open until Close. Each click arms a 3-hour cursor failure window for that place. Then remove preferredDatacenter: a click without a pick inside that window shows the same prompt and does not join. Without a pick and outside that window, the first click joins a server from the Roblox page, which starts a Roblox launch."
+      }
+    },
+    {
+      "key": "reputation",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "reputation"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/2207291/profile", "https://www.roblox.com/users/TEST_ACCOUNT_ID/profile"],
+        "selectors": ["#reputationDiv", "#reputationLikeButton", "#reputationLikeButton[data-ropro-own-profile=\"true\"]", "#repValueText", "#reputationDiv > .ropro-verification-prompt"],
+        "testNotes": "Adds reputation display with like button to profile header. Verified: #reputationDiv present with value badge and like button. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then another user's profile shows no reputation chip. Your own profile shows the verify prompt in #reputationDiv. A failed RoPro user-info read shows no reputation chip (never '0'). A vote that the server does not save puts the chip back to its old state and shows the info toast 'RoPro could not save your vote. Try again.' Do not vote on a real profile in a test. Own profile (the TEST_ACCOUNT_ID URL, with a verified RoPro user): the chip shows the count and the like state, and #reputationLikeButton has data-ropro-own-profile='true'. The chip has the default cursor and no hover change in the light and the dark theme. A click sends no vote, and the count and the like state do not change."
+      }
+    },
+    {
+      "key": "reputationVote",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": false,
+        "controlType": "background_only",
+        "elementId": null
+      }
+    },
+    {
+      "key": "roproBadge",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "roproBadge"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/users/TEST_ACCOUNT_ID/profile"],
+        "selectors": [".ropro-profile-header-badge", ".ropro-user-info", ".ropro-profile-icon", "#reputationDiv > .ropro-verification-prompt"],
+        "testNotes": "Adds RoPro tier badge icon to profile header. Shows subscription tier (Free/Plus/Rex). May not appear if user has no RoPro account. Use the profile of your own signed-in test account. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then your own profile shows the verify prompt in #reputationDiv while this setting is on."
+      }
+    },
+    {
+      "key": "roproIcon",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "roproIcon"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home", "https://www.roblox.com/users/TEST_ACCOUNT_ID/inventory", "https://www.roblox.com/sandbox"],
+        "selectors": [".ropro-topbar-button", ".ropro-icon", ".ropro-sidebar-glyph", ".ropro-sidebar-item-label", "[data-ropro-sidebar-item]"],
+        "testNotes": "Adds the RoPro icon and the sidebar rows Sandbox, Trade Board, and Themes to the Roblox left sidebar. On /home and on the inventory page of your own test account, only the native row of the current page looks selected. Roblox marks that row with aria-current or a selected class, for example bg-shift-200. No RoPro row has this state. On /sandbox, the Sandbox row has aria-current=\"page\" and the selected class. On /board and /themes, the matching RoPro row has them. In the drawer inside #left-navigation-container, each RoPro row icon is a .ropro-sidebar-glyph mask in the color of the row text, in the light and the dark theme. Verified: .ropro-icon and data-ropro-sidebar-item present on all pages. The .ropro-topbar-button is a child of <body>, fixed over the right end of the topbar after the settings icon, 12px from the edge (3px below 1200px). It shows the free, plus, or rex icon of the tier. A click opens the RoPro settings. At each window width, the Roblox icon group stays in the 40px bar. From 544px, the search box is narrower by the button width. With a wide wallet text, for example PLN, the search box also gives up the missing pixels, so that a gap of at least 10px stays between the search box and the icons. Up to 543px, Roblox shows the search box under the bar after a click on the search icon, and it keeps its own size. The Roblox gear menu has no RoPro row. A click on the gear icon shows no uncaught error from a RoPro content script in the DevTools console."
+      }
+    },
+    {
+      "key": "roproShuffle",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "roproShuffle"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/charts"],
+        "selectors": [".ropro-all-experiences-shuffle", ".ropro-shuffle-button-label", ".ropro-shuffle-button-icon", "[data-ropro-shuffle-injected]", "[data-ropro-shuffle-loaded]"],
+        "testNotes": "On Charts, the button \"RoPro Shuffle\" shows at the right of the Popular Today heading. In Light, it has a dark border and a black icon. In Dark, it has a light border and a white icon. A press loads a new list and changes the label to \"Shuffle Again\". The html element gets data-ropro-shuffle-injected and data-ropro-shuffle-loaded."
+      }
+    },
+    {
+      "key": "sandbox",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "sandbox"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/sandbox"],
+        "selectors": [".ropro-body-adjustments-locked", "[data-ropro-sidebar-item='sandbox']"],
+        "testNotes": "RoPro sandbox page for trying avatar combinations. Accessible via sidebar link. Requires RoPro extension (page is extension-injected, returns 404 without it). The sidebar item (data-ropro-sidebar-item=sandbox) is visible on all pages."
+      }
+    },
+    {
+      "key": "sandboxOutfits",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "sandboxOutfits"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/sandbox"],
+        "selectors": [],
+        "testNotes": "Plus tier required. Adds outfit saving/loading to the sandbox page. Requires RoPro extension (page is extension-injected). Shares page with sandbox feature. The #upgradeCTA banner starts hidden. After the gate read it shows the review text for an allowed account and the upgrade text for a Free account only."
+      }
+    },
+    {
+      "key": "serverFilters",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "serverFilters"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": ["#roproServerFiltersButton", ".ropro-server-filters-header-control", ".server-filters-dropdown", ".ropro-server-filters-chip-trigger", "#roproServerFilterVerificationPrompt"],
+        "testNotes": "Adds server filter chip/dropdown above the server list on game pages. Filter options are Maximum Players, Minimum Players and Random Shuffle. Oldest servers and Newest servers follow the premiumServerFilters rules (see that entry). The filters mount only while the game tab has focus. Unverified state: use a Roblox test account with Plus or Rex, and load the unpacked extension from a new folder path, so that its storage is empty. The tier read does not need verification, so the gate opens; a Free account gets 'locked' first and sees the 'could not load' status. Then a filter shows #roproServerFilterVerificationPrompt in the server-list header with 'Verify your RoPro user to filter servers. Showing all servers.', no red status pill, and the Roblox list stays. Turning off the last filter removes the prompt. A filter that finds no servers shows the red status pill '<Filter> found no servers. Showing all servers.'; turning off the last filter removes the pill too. With the setting off, the page has no RoPro Filters panel, and a saved city does not filter the list (no status pill)."
+      }
+    },
+    {
+      "key": "serverInviteLinks",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "serverInviteLinks"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/games/4924922222/Brookhaven-RP"],
+        "selectors": [".ropro-server-share-btn", ".ropro-share-link-card", ".ropro-server-actions-row", ".ropro-share-link-card .ropro-verification-prompt", "#roproServerVerificationModalContainer"],
+        "testNotes": "Adds share/invite link button on each server card in the server list. With the setting off, no card has a Share button, the Last Played card (mostRecentServer) included. Generates a https://ropro.io/invite/{KEY} link for the specific server. To get the unverified state, sign in to Roblox and load the unpacked extension from a new folder path, so that its storage is empty. Then the Share card shows the verify prompt in place of the link field, and Copy stays disabled. Invite join in the same state: from the options page console run chrome.runtime.sendMessage({greeting: 'CreateInviteTab', placeid: 4924922222, key: 'ABC123'}); the refusal comes before the network, so the key does not need to exist. The new game tab opens the verify modal #roproServerVerificationModalContainer with 'Verify your RoPro user. Then open the invite link again.' and does not join. The invite step needs no Plus tier. Failed open: open a https://ropro.io/invite/{KEY} link, then close the new game tab before it loads. The invite page then shows 'The server did not open. Open the invite link again.' and no review link."
+      }
+    },
+    {
+      "key": "showErrorNotifications",
+      "defaultValue": false,
+      "options": {
+        "includedInSettingsPayload": false,
+        "controlType": "toggle",
+        "elementId": "showErrorNotifications"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/home"],
+        "selectors": ["#ropro-error-toast-container"],
+        "testNotes": "When enabled, shows error toast notifications on Roblox pages when RoPro features encounter errors. Default OFF. Available to all tiers (no gating). Diagnostic utility setting."
+      }
+    },
+    {
+      "key": "suspectedBotBadges",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "suspectedBotBadges"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-suspected-bot-badge", "#roproTradeVerificationNotice > .ropro-verification-prompt"],
+        "testNotes": "Adds suspected bot badge icons on trade cards for traders flagged as bots. To get the unverified state, sign in to Roblox with a Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the rows show no badge, and #roproTradeVerificationNotice above the trade list shows the verify prompt."
+      }
+    },
+    {
+      "key": "themeColorAdjustments",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "themeColorAdjustments"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/themes", "https://www.roblox.com/home"],
+        "selectors": [".ropro-theme", "#roproThemeFrame"],
+        "testNotes": "Enables HSL color adjustment controls on the themes page. Affects theme backdrop rendering via backdrop-filter on Roblox content containers. Requires RoPro extension (page is extension-injected). The controls come from the themeColorAdjustments visual gate. The #hslUpsell upgrade box starts hidden and shows only for a Free account. The same gate decides the tint of a still global theme on other Roblox pages. Setup: on the Themes page, pick a still theme (not a video), set a hue, and save it with Global on. On /home, the src of #roproThemeFrame has h, s, and l query values while the gate allows the tint. With the setting off or for a Free account, the src has no h, s, or l value. A video or animated global theme reads the animatedProfileThemes gate, and its tint follows that gate. A Themes-page save with the setting off sends no tint, so the profile theme loses its tint at that save."
+      }
+    },
+    {
+      "key": "tradeAge",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeAge"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [],
+        "testNotes": "Adds trade age display (how old the trade is) to trade preview tooltips. Injects into existing Roblox trade card markup via tradePreview.js."
+      }
+    },
+    {
+      "key": "tradeDemandRatingCalculator",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeDemandRatingCalculator"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-branded-loader-fill"],
+        "testNotes": "Adds demand rating calculation to the trade detail view. Shows in the trade panel when viewing a specific trade."
+      }
+    },
+    {
+      "key": "tradeItemDemand",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeItemDemand"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".demand-tooltip", "[data-ropro-card-line=\"demand\"]"],
+        "testNotes": "Adds demand indicator tooltips on individual trade items in the trade detail view. Trade window test: on /trades, select an inbound trade and press Counter. Type part of an item name into the Roblox search of an inventory panel. Clear the search. Then go to the next page of the panel. After each step, each card in the panel shows the demand badge of its own item. Do not send the offer."
+      }
+    },
+    {
+      "key": "tradeItemValue",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeItemValue"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": ["[data-ropro-card-line=\"value\"]"],
+        "testNotes": "Adds item value display on trade items in the trade detail view. Modifies existing item card content with value data. Trade window test: on /trades, select an inbound trade and press Counter. Type part of an item name into the Roblox search of an inventory panel. Clear the search. Then go to the next page of the panel. After each step, each card in the panel shows the value line of its own item. Do not send the offer."
+      }
+    },
+    {
+      "key": "tradeNotifier",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeNotifier"
+      },
+      "evidence": {
+        "testUrls": [],
+        "selectors": [],
+        "testNotes": "Rex tier required. Background-only notification feature. Sends browser notifications when new trades arrive. No DOM injection; runs in background.js."
+      }
+    },
+    {
+      "key": "tradeOffersPage",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeOffersPage"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/board"],
+        "selectors": [".ropro-trade-offers-shell", ".ropro-trade-offers-header", ".ropro-trade-offers-list", ".ropro-trade-offers-tab-btn", ".ropro-page-heading-logo", ".ropro-trade-offers-status > .ropro-verification-prompt"],
+        "testNotes": "Plus tier required. Requires Roblox Premium. Full trade offers board page at /board. Requires RoPro extension (page is extension-injected, returns 404 without it). Adds offer listing, filtering, and tab navigation. To get the unverified state, sign in to Roblox with a Plus or Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the board status, My Posts, and the filter search show the verify prompt in place of the posts."
+      }
+    },
+    {
+      "key": "tradeOffersPost",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeOffersPost"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/board"],
+        "selectors": [".ropro-trade-offers-composer", ".ropro-trade-offers-composer-overlay", ".ropro-trade-offers-submit", ".ropro-trade-offers-post-btn", ".ropro-trade-offers-wanted-list > .ropro-verification-prompt"],
+        "testNotes": "Rex tier required. Requires Roblox Premium. Adds trade offer posting composer on the /board page. Requires RoPro extension (page is extension-injected). To get the unverified state, sign in to Roblox with a Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the item search and Post Offer in the composer show the verify prompt, and no offer posts."
+      }
+    },
+    {
+      "key": "tradeOffersValueCalculator",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeOffersValueCalculator"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/board"],
+        "selectors": [".ropro-trade-offer-side-value"],
+        "testNotes": "Rex tier required. Requires Roblox Premium. Adds value calculation display on trade offers in the /board page. Requires RoPro extension (page is extension-injected)."
+      }
+    },
+    {
+      "key": "tradeOffersWishlist",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeOffersWishlist"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/board"],
+        "selectors": [".ropro-trade-offers-wishlist-tab-btn", ".ropro-trade-offers-tab-content-wishlist", ".ropro-trade-offers-wishlist-current-list", ".ropro-trade-offers-wishlist-status > .ropro-verification-prompt"],
+        "testNotes": "Rex tier required. Requires Roblox Premium. Adds wishlist tab and management on the /board page. Requires RoPro extension (page is extension-injected). To get the unverified state, sign in to Roblox with a Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the wishlist status shows the verify prompt, and the wishlist search shows no result list."
+      }
+    },
+    {
+      "key": "tradePageProjectedWarning",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradePageProjectedWarning"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-branded-loader-fill", "[data-ropro-card-line=\"projected\"]"],
+        "testNotes": "Adds projected value warnings in the trade detail view when items have projected values. Shows alongside trade value calculator. Trade window test: on /trades, select an inbound trade and press Counter. Type part of an item name into the Roblox search of an inventory panel. Clear the search. Then go to the next page of the panel. After each step, each card in the panel shows the projected badge only when its own item is projected. Do not send the offer."
+      }
+    },
+    {
+      "key": "tradePanel",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradePanel"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades?tab=Inbound", "https://www.roblox.com/trades?tab=Inactive"],
+        "selectors": ["#tradePanelModal", ".ropro-trade-panel-launch", ".ropro-trade-panel-launch-icon", ".ropro-trade-panel-tab-button", "#roproTradePanelTabButton", "#secondaryInfo > .ropro-verification-prompt"],
+        "testNotes": "Plus or Rex required. Enable tradePanel. #roproTradePanelTabButton appears before #trades-web-app in the stable content root. Open the Trade Panel and close it. Change each native trade tab. One launcher stays visible in both themes, including empty tabs. Do not execute bulk trade actions during a browser test. To get the unverified state, sign in to Roblox with a Plus or Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the two trade bot actions show the verify prompt and decline no trade. A flag toggle that RoPro does not save goes back to its state before the click."
+      }
+    },
+    {
+      "key": "tradePreviews",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradePreviews"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-trade-thumb-loader", "[data-ropro-thumb-loader-host]", "#roproTradeVerificationNotice > .ropro-verification-prompt"],
+        "testNotes": "Rex tier required. Adds item thumbnail previews on trade cards in the trade list. Verified: .ropro-trade-thumb-loader present on trades page. To get the unverified state, sign in to Roblox with a Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then the trade rows show no preview, and #roproTradeVerificationNotice above the trade list shows the verify prompt."
+      }
+    },
+    {
+      "key": "tradeProtection",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeProtection"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": ["[data-ropro-hide-button-inserted]"],
+        "testNotes": "Rex tier required. Adds trade protection warnings and confirmation dialogs when accepting potentially unfavorable trades."
+      }
+    },
+    {
+      "key": "tradeValueCalculator",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "tradeValueCalculator"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": [".ropro-branded-loader-fill", ".ropro-delta-arrow-icon", "#roproTradeVerificationNotice > .ropro-verification-prompt"],
+        "testNotes": "Adds value calculation to the trade detail view showing total value for each side. Verified: .ropro-delta-arrow-icon present on trades page. To get the unverified state, sign in to Roblox with a Plus or Rex test account and load the unpacked extension from a new folder path, so that its storage is empty. Then a trade shows no RoPro values, and #roproTradeVerificationNotice above the trade list shows the verify prompt."
+      }
+    },
+    {
+      "key": "winLossDisplay",
+      "defaultValue": true,
+      "options": {
+        "includedInSettingsPayload": true,
+        "controlType": "toggle",
+        "elementId": "winLossDisplay"
+      },
+      "evidence": {
+        "testUrls": ["https://www.roblox.com/trades"],
+        "selectors": ["#winDiv", ".ropro-trade-detail-winloss"],
+        "testNotes": "Adds win/loss value display on trade detail cards. Verified: .ropro-trade-detail-winloss present on trades page."
+      }
+    }
+  ]
+}

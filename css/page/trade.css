@@ -1,0 +1,730 @@
+#container-main > .content {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+*,:after,:before{-webkit-box-sizing:inherit;-moz-box-sizing:inherit;box-sizing:inherit;}
+*,:after,:before{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+.icon-rolimons-16x16{background-image:url(chrome-extension://__MSG_@@extension_id__/images/icon_tiny.png);background-repeat:no-repeat;background-size:32px auto;width:16px;height:16px;display:inline-block;vertical-align:middle;}
+.dark-theme .icon-rolimons-16x16{background-image:url(chrome-extension://__MSG_@@extension_id__/images/icon_tiny.png);}
+.icon-rolimons-16x16{background-position:0 -64px;}
+.icon-rolimons-16x16{background-image:url(chrome-extension://__MSG_@@extension_id__/images/icon_tiny.png);background-repeat:no-repeat;background-size:auto auto;width:20px;height:20px;display:inline-block;vertical-align:middle;}
+.dark-theme .icon-rolimons-16x16{background-image:url(chrome-extension://__MSG_@@extension_id__/images/icon_tiny.png);}
+.icon-rolimons-16x16{background-position:-20px -20px;}
+.item-card-caption .icon-rolimons-16x16{background-position:0 -20px;margin-bottom:3px;margin-right:-3px;}
+.item-card-container .icon-rolimons-16x16{background-position:0 -20px;margin-bottom:2px;margin-right:-2px;}
+.light-theme .demand-tooltip-text {
+    color: #393b3d!important;
+}
+.light-theme .hide-button{
+    background-color:#424141;
+}
+[data-ropro-blur-serial="1"]{
+    color: transparent!important;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5)!important;
+}
+
+.light-theme [data-ropro-blur-serial="1"]{
+    color: transparent!important;
+    text-shadow: 0 0 15px rgba(0,0,0,0.5)!important;
+}
+
+.trade-sent-date[data-ropro-trade-age]{
+    position: relative;
+    visibility: hidden;
+}
+
+.trade-sent-date[data-ropro-trade-age]::after{
+    content: attr(data-ropro-trade-age);
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    color: inherit;
+}
+
+.trade-row[data-ropro-trade-filtered="1"]{
+    display: none!important;
+}
+
+.ropro-trade-filter-open-list{
+    width: 100%;
+    max-height: 132px;
+    margin: 10px 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: center;
+}
+
+.ropro-trade-filter-open-entry{
+    margin: 0;
+    padding: 3px 0;
+    line-height: 18px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.ropro-trade-filter-open-entry:hover{
+    opacity: 0.75;
+}
+
+[data-ropro-trade-filter-chip="1"]{
+    grid-column: 1 / -1;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    margin-top: 8px;
+    padding: 5px 5px 5px 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #393B3D;
+    color: #FFFFFF;
+    border: 1px solid #0077CC;
+}
+
+body.light-theme [data-ropro-trade-filter-chip="1"]{
+    background-color: #EDEEF0;
+    color: #202227;
+}
+
+body.dark-theme [data-ropro-trade-filter-chip="1"]{
+    background-color: #393B3D;
+    color: #FFFFFF;
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-label{
+    flex: 0 0 auto;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-thumb{
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-name{
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-clear{
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    color: inherit;
+    font-size: 21px;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-clear:hover{
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+body.light-theme [data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-clear:hover{
+    background-color: rgba(0, 0, 0, 0.10);
+}
+
+[data-ropro-trade-filter-chip="1"] .ropro-trade-filter-chip-clear:focus-visible{
+    outline: 2px solid #0077CC;
+    outline-offset: 1px;
+}
+
+[data-ropro-status-text-hidden="1"]{
+    font-size: 0!important;
+    line-height: 0!important;
+}
+
+[data-ropro-status-text-hidden="1"] .ropro-quick-decline-row,
+[data-ropro-status-text-hidden="1"] .ropro-quick-cancel-row{
+    font-size: 12px;
+    line-height: 16px;
+    margin-top: 0!important;
+}
+
+body.light-theme .rolimons-user-link .linkpath{
+    fill: #202227!important;
+}
+
+.trade-flag-info {
+    display:none!important;
+}
+
+.trade-flag-div:hover .trade-flag-info{
+    display:block!important;
+}
+
+.buttontooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.highlighted-trade {
+  background-color: rgb(48, 173, 255, 0.5)!important;
+}
+
+.highlighted-trade.selected {
+  box-shadow: 4px 0 0 0 #00a2ff inset!important;
+}
+
+.highlighted-trade:not(.selected):hover {
+  box-shadow: 4px 0 0 0 #0081CB inset!important;
+}
+  
+  .buttontooltip .tooltiptext {
+    visibility: hidden;
+    width: 260px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+   
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .buttontooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+  .item-card-thumb-container:hover .infocardbutton {
+      z-index: 10000;
+  }
+
+  .item-card-thumb-container[data-ropro-thumb-loader-host="1"] {
+    position: relative;
+  }
+
+  .ropro-trade-thumb-loader {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 4;
+    background: rgba(18, 22, 28, 0.18);
+  }
+
+  .light-theme .ropro-trade-thumb-loader {
+    background: rgba(234, 239, 246, 0.46);
+  }
+
+  .ropro-trade-thumb-loader .ropro-branded-loader {
+    width: 44px;
+    min-height: 44px;
+    gap: 0;
+  }
+
+  .ropro-trade-thumb-loader .ropro-branded-loader-ring {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ropro-trade-thumb-loader .ropro-branded-loader-spin {
+    width: 11px;
+    height: 11px;
+  }
+
+  .ropro-trade-thumb-loader .ropro-branded-loader-logo {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ropro-trade-thumb-loader .ropro-branded-loader-label {
+    display: none;
+  }
+
+  .ropro-trade-thumb-rolimons-link {
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
+
+  .ropro-trade-thumb-rolimons-link img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    display: block;
+  }
+
+  [data-ropro-name-link-with-rolimons="1"] {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  [data-ropro-name-link-with-rolimons="1"] .item-card-name {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .light-theme .infocardbutton .infocardicon {
+    filter:invert(0.4)!important;
+  }
+
+  .dark-theme .infocardbutton .infocardicon {
+    filter:invert(0.7)!important;
+  }
+
+  .light-theme .infocardbutton:hover .infocardicon {
+    filter:invert(0.2)!important;
+  }
+
+  .light-theme .tradeinfocard .arrow {
+    display:none;
+  }
+
+  .dark-theme .infocardbutton:hover .infocardicon {
+    filter:invert(1)!important;
+  }
+
+.upgrade-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.4); 
+  }
+  
+  .upgrade-modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; 
+  }
+  
+.upgrade-modal-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .upgrade-modal-close:hover,
+  .upgrade-modal-close:focus {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+.ropro-trade-panel-card {
+  font-family: "HCo Gotham SSm","Arial","Helvetica",sans-serif;
+}
+
+.ropro-trade-panel-card .upgrade-modal-close,
+.ropro-trade-panel-card .ropro-upgrade-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 42px;
+  height: 42px;
+  line-height: 1;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  z-index: 3;
+}
+
+.ropro-trade-panel-card .ropro-trade-panel-close {
+  cursor: pointer;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.ropro-trade-panel-card .upgrade-modal-close:hover,
+.ropro-trade-panel-card .upgrade-modal-close:focus,
+.ropro-trade-panel-card .ropro-upgrade-close:hover,
+.ropro-trade-panel-card .ropro-upgrade-close:focus {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal h2 {
+  font-family: "HCo Gotham SSm","Arial","Helvetica",sans-serif;
+}
+
+.upgrade-modal-header {
+    padding: 2px 16px;
+    background-color: #5cb85c;
+    color: white;
+  }
+  
+  .upgrade-modal-body {padding: 2px 16px;}
+  
+  .upgrade-modal-footer {
+    padding: 2px 16px;
+    background-color: #5cb85c;
+    color: white;
+  }
+  
+  .upgrade-modal-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+  }
+
+  .secondary-modal-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    left: 2000px;
+    transition: left 0.4s;
+  }
+
+  .secondary-modal-content-active {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    display:block!important;
+    transition: left 0.4s;
+  }
+
+  @keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: calc(50% - 400px); opacity: 1}
+  }
+
+  .upgrade-modal-content-secondary {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    left: -1000px!important;
+    transition: left 0.4s;
+  }
+
+  .upgrade-modal-content-tertiary {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    left: initial;
+    transition: left 0.4s;
+  }
+
+  #myGlower {
+    background-color: #ccc;
+    border: 2px solid transparent;    
+    -webkit-transition: border 0.1s linear, box-shadow 0.1s linear;
+       -moz-transition: border 0.1s linear, box-shadow 0.1s linear;
+            transition: border 0.1s linear, box-shadow 0.1s linear;
+}
+
+.recent-sale-more-info {
+  display: none;
+}
+
+.recent-sale-card:hover {
+  cursor: pointer;
+}
+
+.recent-sale-card:hover .recent-sale-more-info {
+  display: block;
+}
+
+.item-search-element:hover {
+  cursor:pointer;
+  background-color: #656768!important;
+}
+
+.panel-button:hover .panel-button-info {
+  display:block!important;
+}
+
+.ropro-trade-panel-card {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+.ropro-trade-panel-card .panel-button-info {
+  left: calc(100% + 10px) !important;
+  right: auto !important;
+  width: min(220px, calc(100vw - 24px)) !important;
+  max-width: min(220px, calc(100vw - 24px));
+  white-space: normal;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  border: 1px solid rgba(122, 172, 242, 0.38);
+  background-color: rgba(9, 14, 24, 0.96) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  z-index: 100050 !important;
+}
+
+.ropro-trade-panel-plus-feature-locked,
+.ropro-trade-panel-plus-feature-locked:hover,
+.ropro-trade-panel-plus-feature-locked:focus {
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.dark-theme .ropro-trade-panel-plus-feature-locked {
+  background-color: #4f5a67 !important;
+  border-color: #6f7b8a !important;
+  color: #edf4ff !important;
+}
+
+.light-theme .ropro-trade-panel-plus-feature-locked {
+  background-color: #dce3ec !important;
+  border-color: #b6c2d1 !important;
+  color: #1f354a !important;
+}
+
+.ropro-trade-panel-plus-feature-locked .ropro-trade-panel-plus-feature-label {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+.ropro-trade-panel-plus-feature-locked .ropro-trade-panel-plus-feature-label::after {
+  content: " \1F512";
+  font-size: 12px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.ropro-trade-panel-plus-feature-locked img {
+  filter: grayscale(0.16) brightness(1.1) !important;
+  opacity: 0.96;
+}
+
+.ropro-trade-panel-plus-feature-locked .ropro-trade-panel-loss-arrow-icon {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+.ropro-trade-panel-tab-button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+.ropro-trade-panel-tab-button > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 1px 12px;
+  border: 0;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.ropro-trade-panel-launch {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+body.light-theme .ropro-trade-panel-launch,
+body.dark-theme .ropro-trade-panel-launch {
+  background-color: #0077CC;
+  color: #FFFFFF;
+}
+
+.ropro-trade-panel-tab-button > .ropro-trade-refresh-launch {
+  flex: 0 0 32px;
+  width: 32px;
+  padding: 0;
+}
+
+.ropro-trade-refresh-launch img {
+  width: 18px;
+  height: 18px;
+}
+
+body.light-theme .ropro-trade-refresh-launch {
+  background-color: #EDEEF0;
+  color: #202227;
+}
+
+body.light-theme .ropro-trade-refresh-launch img {
+  filter: brightness(0);
+}
+
+body.dark-theme .ropro-trade-refresh-launch {
+  background-color: #3B3E44;
+  color: #FFFFFF;
+}
+
+body.dark-theme .ropro-trade-refresh-launch img {
+  filter: brightness(0) invert(1);
+}
+
+.ropro-trade-panel-tab-button > button:hover {
+  text-decoration: underline;
+}
+
+.ropro-trade-panel-tab-button > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked,
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked:hover,
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked:focus {
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.dark-theme .ropro-trade-panel-launch.ropro-trade-panel-launch-locked {
+  background: linear-gradient(135deg, #4f5a67, #3d4754) !important;
+  border: 1px solid #748396 !important;
+  color: #f4f8ff !important;
+}
+
+.light-theme .ropro-trade-panel-launch.ropro-trade-panel-launch-locked {
+  background: linear-gradient(135deg, #dce4ee, #cfd9e4) !important;
+  border: 1px solid #8e9aae !important;
+  color: #11263a !important;
+}
+
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked .ropro-trade-panel-launch-label {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked .ropro-trade-panel-launch-label::after {
+  content: " \1F512";
+  font-size: 12px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.ropro-trade-panel-launch-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ropro-trade-panel-launch.ropro-trade-panel-launch-locked .ropro-trade-panel-launch-icon {
+  filter: grayscale(0.16) brightness(1.08) !important;
+  opacity: 0.96;
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal {
+  border: 1px solid rgba(122, 172, 242, 0.42);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #111827 0%, #1a2538 58%, #111827 100%) !important;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+  color: #f2f7ff;
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal h2 {
+  border-bottom-color: rgba(163, 209, 255, 0.46) !important;
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal .btn-secondary-md {
+  border-radius: 10px;
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal #secondaryTitle {
+  color: #f2f7ff;
+}
+
+.secondary-modal-content.ropro-trade-panel-secondary-modal #secondarySubtitle {
+  color: #d6e8ff;
+}
+
+.item-search-element:first-child {
+  background-color: #656768!important;
+}
+
+.ropro-trade-verification-notice {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px 4px;
+}
+
+#secondaryInfo > .ropro-verification-prompt {
+  margin-top: 6px;
+}
+
+#itemSearchList > .ropro-verification-prompt {
+  padding: 10px;
+  border-radius: 0 0 6px 6px;
+  background-color: #393b3d;
+  color: #ffffff;
+}
+
+.tradeinfocard [data-ropro-verification-required="true"] > .ropro-verification-prompt {
+  padding: 16px 8px;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.tradeinfocard [data-ropro-verification-required="true"] > #recentSalesList {
+  display: none;
+}

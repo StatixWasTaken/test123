@@ -1,0 +1,158 @@
+
+.ropro-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ropro-globe-frame {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 40px);
+}
+
+.ropro-globe-modal iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #1E2022;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.ropro-globe-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFF;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+
+.ropro-globe-close:hover,
+.ropro-globe-close:focus {
+  background: rgba(0, 0, 0, 0.8);
+  outline: none;
+  filter: brightness(1.1);
+}
+
+.ropro-globe-retry-panel {
+  background: #2A2C2E;
+  color: #EEE;
+  padding: 24px;
+  border-radius: 8px;
+  min-width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ropro-globe-retry-message {
+  font-size: 16px;
+  margin: 0 0 16px 0;
+}
+
+.ropro-globe-retry-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ropro-globe-retry-button {
+  padding: 8px 20px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ropro-globe-retry-button-primary {
+  background: #0098FF;
+  color: #FFF;
+}
+
+.ropro-globe-retry-button-primary:hover {
+  background: #007ACC;
+}
+
+.ropro-globe-retry-button-secondary {
+  background: transparent;
+  color: #EEE;
+  border: 1px solid #555;
+}
+
+.ropro-globe-retry-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .ropro-globe-modal iframe {
+  background: #FFF;
+}
+
+body.light-theme .ropro-globe-close {
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+body.light-theme .ropro-globe-close:hover,
+body.light-theme .ropro-globe-close:focus {
+  background: #FFF;
+}
+
+body.light-theme .ropro-globe-retry-panel {
+  background: #FFF;
+  color: #222;
+}
+
+body.light-theme .ropro-globe-retry-button-secondary {
+  color: #222;
+  border: 1px solid #BBB;
+}
+
+body.light-theme .ropro-globe-retry-button-secondary:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 600px) {
+  .ropro-globe-frame {
+    width: calc(100vw - 32px);
+    height: min(560px, calc(100vh - 32px));
+  }
+  .ropro-globe-retry-panel {
+    min-width: 0;
+    width: calc(100vw - 32px);
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ropro-globe-retry-button-primary,
+  .ropro-globe-retry-button-secondary {
+    transition: none;
+  }
+}

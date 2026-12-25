@@ -1,0 +1,1350 @@
+<!doctype html>
+<html>
+  <head>
+    <title>RoPro Settings</title>
+	<meta charset="utf-8">
+    <style>
+	@font-face {
+     font-family: "Lato";
+     src: url(./fonts/Lato-Regular.ttf);
+    }
+	@font-face {
+     font-family: "LatoBold";
+     src: url(./fonts/Lato-Bold.ttf);
+    }
+	@font-face {
+		font-family: RalewayMedium;
+		src: url(./fonts/Raleway-Medium.ttf) format("truetype");
+	}
+	@font-face {
+		font-family: RalewayBold;
+		src: url(./fonts/Raleway-Bold.ttf) format("truetype");
+	}
+   
+    .optionsbody{
+	  width:540px;
+	  height:600px;
+	  margin:auto;
+	  padding:20px;
+	  background:#3A3F44;
+	  color:white!important;
+	}
+	
+	.whitefont{
+	  color:white!important;
+	  font-family:RalewayBold;
+	}
+
+	.bodycontent{
+	  max-width:550px;
+	  margin:auto;
+	  font-family:RalewayMedium;
+	  text-align:center;
+	}
+	
+	.featurePreview:hover{
+		cursor:pointer;
+	}
+
+	.tradeNotifierSetupGuideButton{
+		position:absolute;
+		right:-64px;
+		top:3px;
+		font-size:9.5px;
+		line-height:1;
+		font-family:RalewayBold;
+		color:#ff6666!important;
+		background:rgba(255,102,102,0.12);
+		border:1px solid #ff6666;
+		border-radius:8px;
+		padding:2px 5px;
+	}
+
+	.tradeNotifierSetupGuideButton:hover{
+		cursor:pointer;
+	}
+
+	.ui.inverted.modal{
+		max-width:96vw!important;
+		border:1px solid #586372!important;
+		border-radius:16px!important;
+		box-shadow:0 18px 44px rgba(3,8,14,0.58)!important;
+		overflow:hidden!important;
+	}
+
+	.ui.inverted.modal .content{
+		max-height:72vh;
+		overflow-y:auto;
+		border-radius:16px!important;
+	}
+
+	.ui.inverted.modal .content img{
+		width: min(92%, 500px) !important;
+		max-width: min(92vw, 500px) !important;
+		height: auto !important;
+		max-height: min(48vh, calc(72vh - 150px)) !important;
+		object-fit: contain;
+		display: block;
+		margin: 0 auto 10px;
+	}
+
+	@media (max-width: 560px), (max-height: 620px){
+		.optionsbody{
+			width: 100%;
+			padding: 12px;
+			height: auto;
+		}
+
+		.bodycontent{
+			max-width: 100%;
+		}
+
+		.ui.inverted.modal{
+			width: 96vw !important;
+			max-width: 96vw !important;
+			margin: 0 auto !important;
+		}
+
+		.ui.inverted.modal .content{
+			max-height: 74vh !important;
+			padding-left: 8px !important;
+			padding-right: 8px !important;
+		}
+
+		.ui.inverted.modal .content img{
+			max-width: 93vw !important;
+			max-height: min(50vh, calc(74vh - 130px)) !important;
+		}
+	}
+
+	.ropro-modal-close{
+		position:absolute;
+		right:12px;
+		top:12px;
+		width:30px;
+		height:30px;
+		min-width:30px;
+		min-height:30px;
+		max-width:30px;
+		max-height:30px;
+		box-sizing:border-box;
+		border-radius:999px!important;
+		-webkit-appearance:none!important;
+		appearance:none!important;
+		border:1px solid #0b6fb8;
+		background:#0084dd;
+		color:#ffffff;
+		font-size:16px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-weight:700;
+		line-height:30px;
+		text-align:center;
+		padding:0;
+		z-index:1005;
+		display:block;
+		box-shadow:0 8px 18px rgba(6, 31, 68, 0.42), inset 0 1px 0 rgba(255,255,255,0.24);
+		transition:transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+	}
+
+	.ropro-modal-close:hover,
+	.ropro-modal-close:focus{
+		cursor:pointer;
+		filter:brightness(1.08);
+		transform:translateY(-1px);
+		box-shadow:0 10px 20px rgba(6, 31, 68, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+		outline:none;
+	}
+
+	.ropro-support-modal{
+		width:min(500px, 94vw)!important;
+		max-height:92vh!important;
+		background:#2f353a!important;
+		border:1px solid #4f565d!important;
+		border-radius:14px!important;
+		box-shadow:0 12px 32px rgba(0, 0, 0, 0.45)!important;
+	}
+
+	.ui.inverted.modal.ropro-support-modal .content{
+		background:#2e353b!important;
+		border-radius:14px!important;
+		padding:22px 22px 16px!important;
+		height:min(90vh, 780px)!important;
+		max-height:min(90vh, 780px)!important;
+		overflow:hidden!important;
+		display:flex;
+		flex-direction:column;
+	}
+
+	.ropro-support-modal-body{
+		flex:1 1 auto;
+		min-height:0;
+		overflow-y:auto;
+		padding-right:2px;
+		padding-bottom:6px;
+	}
+
+	.ropro-support-modal-title{
+		font-size:22px;
+		font-family:RalewayBold;
+		text-align:left;
+		margin-bottom:8px;
+	}
+
+	.ropro-support-modal-note{
+		font-size:13px;
+		font-family:RalewayMedium;
+		text-align:left;
+		line-height:1.45em;
+		color:#d8dde3;
+		margin:0 0 14px 0;
+	}
+
+	.ropro-support-modal-vpn-note{
+		font-size:12px;
+		color:#9aa3ad;
+		margin:-6px 0 14px 0;
+	}
+
+	.ropro-support-vpn-info{
+		margin-right:3px;
+		opacity:0.85;
+	}
+
+	.ropro-support-modal-field{
+		margin-bottom:12px;
+	}
+
+	.ropro-support-modal-label{
+		display:block;
+		text-align:left;
+		font-family:RalewayBold;
+		font-size:13px;
+		margin-bottom:6px;
+		color:#f2f4f6;
+	}
+
+	.ropro-support-modal-input{
+		width:100%;
+		font-size:12px;
+		font-family:RalewayMedium;
+		color:#ffffff;
+		background:#23292d;
+		border:1px solid #5a6168;
+		border-radius:8px;
+		padding:8px 10px;
+		box-sizing:border-box;
+	}
+
+	.ropro-support-modal-input:focus{
+		outline:none;
+		border-color:#9cbef2;
+		box-shadow:0 0 0 2px rgba(156, 190, 242, 0.24);
+	}
+
+	.ropro-support-modal-input option{
+		color:#ffffff;
+		background:#23292d;
+	}
+
+	.ropro-support-modal-input::selection{
+		background:#2f7fd2;
+		color:#ffffff;
+	}
+
+	.ropro-support-modal-input::-moz-selection{
+		background:#2f7fd2;
+		color:#ffffff;
+	}
+
+	textarea.ropro-support-modal-input{
+		resize:vertical;
+		min-height:70px;
+	}
+
+	.ropro-support-modal-counter{
+		font-size:11px;
+		font-family:RalewayMedium;
+		text-align:right;
+		color:#a7b0b8;
+		margin-top:4px;
+	}
+
+	.ropro-support-modal-footer{
+		display:grid;
+		grid-template-columns:minmax(0, 1fr) auto;
+		grid-template-rows:auto auto auto;
+		grid-column-gap:12px;
+		align-items:center;
+		margin-top:10px;
+		padding-top:10px;
+		padding-bottom:2px;
+		border-top:1px solid rgba(114, 126, 138, 0.45);
+		background:#2e353b;
+		position:sticky;
+		bottom:0;
+		z-index:1;
+		flex-shrink:0;
+	}
+
+	.ropro-support-status{
+		text-align:left;
+		font-size:12px;
+		font-family:RalewayMedium;
+		min-height:16px;
+		margin:0;
+		word-break:break-word;
+	}
+
+	.ropro-support-status-error{
+		color:#ff9191;
+	}
+
+	.ropro-support-status-success{
+		color:#9fe6b1;
+	}
+
+	.ropro-support-status-info{
+		color:#c7d9ff;
+	}
+
+	.ropro-support-submit-button{
+		min-width:150px!important;
+		font-size:13px!important;
+		font-family:RalewayBold!important;
+		color:#ffffff!important;
+		background:#0084dd!important;
+		border:1px solid #0b6fb8!important;
+		border-radius:10px!important;
+		box-shadow:0 9px 18px rgba(7, 40, 88, 0.45), inset 0 1px 0 rgba(255,255,255,0.3)!important;
+		text-shadow:0 1px 0 rgba(0,0,0,0.32)!important;
+		transition:transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+	}
+
+	.ropro-support-submit-button:hover,
+	.ropro-support-submit-button:focus{
+		background:#0076c7!important;
+		filter:brightness(1.03);
+		transform:translateY(-1px);
+		box-shadow:0 11px 20px rgba(7, 40, 88, 0.52), inset 0 1px 0 rgba(255,255,255,0.35)!important;
+		outline:none;
+	}
+
+	.ropro-support-submit-button:disabled{
+		opacity:0.74;
+		cursor:wait!important;
+		transform:none;
+		filter:none;
+		box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 2px 4px rgba(0,0,0,0.25)!important;
+	}
+
+	.ropro-support-disclosure{
+		grid-column:1 / -1;
+		font-size:13px;
+		line-height:1.45;
+		font-family:RalewayMedium;
+		color:#ffffff;
+		margin:0;
+		padding-top:8px;
+	}
+
+	.ropro-support-modal-footer .ropro-support-status{
+		grid-column:1 / -1;
+	}
+
+	.ropro-support-launch-button{
+		font-family:RalewayBold!important;
+		color:#f7fbff!important;
+		background:#0084dd!important;
+		border:1px solid #0b6fb8!important;
+		border-radius:10px!important;
+		box-shadow:0 6px 14px rgba(7, 40, 88, 0.4), inset 0 1px 0 rgba(255,255,255,0.28)!important;
+		text-shadow:0 1px 0 rgba(0,0,0,0.28)!important;
+		transition:transform 120ms ease, filter 120ms ease;
+	}
+
+	#discordButton.ropro-support-launch-button{
+		color:#ffffff!important;
+		background:#5865f2!important;
+		border-color:#4752c4!important;
+	}
+
+	#discordButton.ropro-support-launch-button:hover,
+	#discordButton.ropro-support-launch-button:focus{
+		background:#4752c4!important;
+	}
+
+	.ui.button.ropro-support-launch-button-icon{
+		display:inline-flex;
+		align-items:center;
+		justify-content:center;
+		gap:4px;
+		white-space:nowrap;
+	}
+
+	.ropro-support-launch-button-icon > img{
+		display:block;
+		flex:none;
+		height:auto;
+	}
+
+	#manageSubscription,
+	#activateSubscription,
+	#supportButton,
+	#featureRequestButton{
+		display:inline-grid;
+		grid-template-columns:minmax(auto,calc(100% + 3em));
+		justify-content:center;
+		align-items:center;
+		overflow-wrap:break-word;
+		font-kerning:none;
+	}
+
+	#usernameText,
+	#subscriptionTier{
+		line-height:15px;
+		padding:1px 0;
+		overflow-wrap:break-word;
+	}
+
+	.ropro-support-launch-button:hover,
+	.ropro-support-launch-button:focus{
+		background:#0076c7!important;
+		filter:brightness(1.02);
+		transform:translateY(-1px);
+		outline:none;
+	}
+
+	.ropro-support-launch-button-green{
+		background:#21ba45!important;
+		border:1px solid #149737!important;
+		box-shadow:0 6px 14px rgba(10, 67, 26, 0.4), inset 0 1px 0 rgba(255,255,255,0.24)!important;
+	}
+
+	.ropro-support-launch-button-green:hover,
+	.ropro-support-launch-button-green:focus{
+		background:#16ab39!important;
+	}
+	
+	.tabcontent{
+	  background:#3A3F44!important;
+	  color:white!important;
+	}
+
+	body.ropro-settings-restoring .tabcontent .ui.toggle.checkbox,
+	body.ropro-settings-restoring .tabcontent select.ropro-feature-control{
+	  visibility:hidden;
+	}
+
+	[inert] .ui.toggle.checkbox label,
+	[inert] select.ropro-feature-control,
+	[inert] #discordInput{
+	  opacity:0.5;
+	}
+
+	.ui.inverted.modal.ropro_verification_modal .content img.ropro-verify-card-image{
+		display:block !important;
+		width:100% !important;
+		min-width:0 !important;
+		max-width:100% !important;
+		height:auto !important;
+		max-height:none !important;
+		margin:0 auto !important;
+	}
+
+	.ui.inverted.modal.ropro_verification_modal .content a img.ropro-roblox-link-icon{
+		display:inline !important;
+		width:17px !important;
+		min-width:17px !important;
+		max-width:17px !important;
+		height:17px !important;
+		min-height:17px !important;
+		max-height:17px !important;
+		vertical-align:text-bottom !important;
+		object-fit:contain !important;
+		margin:0 !important;
+	}
+
+	.ui.inverted.modal.ropro_verification_modal .content button img.ropro-play-button-image{
+		display:block !important;
+		width:120px !important;
+		min-width:120px !important;
+		max-width:120px !important;
+		height:auto !important;
+		max-height:24px !important;
+		object-fit:contain !important;
+		margin:0 auto !important;
+	}
+	
+    div:first-child {
+      margin-top: 0px;
+    }
+	input::-webkit-outer-spin-button,
+	input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+	}
+
+	input[type=number] {
+	-moz-appearance: textfield;
+	}
+
+	.ropro-feature-row{
+		display:flex;
+		align-items:flex-start;
+		gap:8px;
+		width:500px;
+		min-height:30px;
+		box-sizing:border-box;
+		padding-inline:30px;
+		margin-top:10px;
+		margin-bottom:10px;
+	}
+	.ropro-feature-label{
+		flex:1 1 auto;
+		min-width:0;
+		white-space:normal;
+		overflow-wrap:anywhere;
+		text-align:start;
+	}
+	.ropro-feature-label .featurePreview,
+	.ropro-feature-label .suspectedBotBadgesPreviewButton{
+		display:inline-block;
+		width:20px;
+		vertical-align:middle;
+		margin-inline-start:4px;
+	}
+	.ropro-feature-label .tradeNotifierSetupGuideButton{
+		position:static;
+		display:inline-block;
+		margin-inline-start:6px;
+	}
+	.ropro-feature-control{
+		flex:0 0 auto;
+		margin-inline-start:auto;
+	}
+    </style>
+	<link rel="stylesheet" type="text/css" href="./css/libraries/semantic.css">
+	<link rel="stylesheet" type="text/css" href="./css/shared/i18n.css">
+	<link rel="stylesheet" type="text/css" href="./css/page/globePicker.css">
+	<script src="./js/libraries/jquery-3.5.1.min.js"></script>
+    <script src="./js/libraries/semantic.js"></script>
+	<script src="./js/shared/roproApiAdapter.js"></script>
+	<script src="./js/shared/errorLogger.js"></script>
+	<script src="./js/shared/errorToast.js"></script>
+	<script src="./js/shared/breadcrumbClient.js"></script>
+	<script src="./js/shared/backoff.js"></script>
+  </head>
+  <body class="optionsbody ropro-settings-restoring">
+	<div class="ui inverted modal playtime_tracking_modal" style="background:#3A3F44!important;width:343px;"><div style="background:#3A3F44!important;" class="content"><img style='width:300px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.playtimeTracking.bullet1"></li><li data-i18n-rich="options.modal.playtimeTracking.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal clear_cache_modal" style="background:#232527!important;width:380px;">
+		<div class="content" style="background:#232527!important;padding:24px;">
+			<h3 style="text-align:center;font-size:18px;font-weight:bold;margin-top:0;margin-bottom:12px;color:#e53935;" data-i18n="options.modal.clearCache.title"></h3>
+			<p style="text-align:center;font-size:13px;font-family:RalewayMedium;line-height:1.5em;margin:0 auto 16px auto;width:320px;" data-i18n-rich="options.modal.clearCache.body1"></p>
+			<p style="text-align:center;font-size:13px;font-family:RalewayMedium;line-height:1.5em;margin:0 auto 16px auto;width:320px;" data-i18n-rich="options.modal.clearCache.body2"></p>
+			<p style="text-align:center;font-size:12px;font-family:RalewayMedium;line-height:1.4em;color:#aaa;margin:0 auto 20px auto;width:320px;" data-i18n="options.modal.clearCache.body3"></p>
+			<div style="display:flex;justify-content:center;gap:12px;">
+				<button id="clearCacheCancel" class="ui button" style="background:#555;color:white;font-size:13px;padding:8px 20px;border-radius:8px;" data-i18n="common.cancel"></button>
+				<button id="clearCacheConfirm" class="ui button" style="background:#c62828;color:white;font-size:13px;padding:8px 20px;border-radius:8px;font-weight:bold;" data-i18n="options.modal.clearCache.cta"></button>
+			</div>
+		</div>
+	</div>
+	<div class="ui inverted modal ropro_verification_modal" style="background:#232527!important;width:350px;">
+		<div class="content ropro-verification-modal" style="background:#232527!important;height:220px;">
+			<div class="ropro-verification-modal-start" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+				<h3 style="text-align:center;width:100%;font-size:20px;font-weight:bold;margin-top:0;margin-bottom:12px;" data-i18n="options.modal.verification.title"></h3>
+				<p style="text-align:center;font-size:12px;font-family:RalewayMedium;line-height:1.45em;margin:0 auto 12px auto;width:280px;" data-i18n="options.modal.verification.subtitle"></p>
+				<div class="ropro-verification-modal-ingame-button" style="width:280px;border-radius:10px;overflow:hidden;cursor:pointer;">
+					<img src="./images/game_verification.svg" class="ropro-verify-card-image">
+				</div>
+			</div>
+			<div class="ropro-verification-modal-ingame" style="display:none;">
+				<h3 style="width:100%;font-size:23px;font-weight:bold;margin-top:35px;margin-bottom:10px;text-align:center;" data-i18n="options.modal.verification.codeTitle"></h3>
+				<div style="width:100%;">
+					<form style="text-align:center;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-1" name="ropro-verification-emoji-1" data-next="ropro-verification-emoji-2" data-previous="none" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-2" name="ropro-verification-emoji-2" data-next="ropro-verification-emoji-3" data-previous="ropro-verification-emoji-1" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-3" name="ropro-verification-emoji-3" data-next="ropro-verification-emoji-4" data-previous="ropro-verification-emoji-2" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<span style="margin:2.5px;">-</span>
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-4" name="ropro-verification-emoji-4" data-next="ropro-verification-emoji-5" data-previous="ropro-verification-emoji-3" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-5" name="ropro-verification-emoji-5" data-next="ropro-verification-emoji-6" data-previous="ropro-verification-emoji-4" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-6" name="ropro-verification-emoji-6" data-next="ropro-verification-emoji-7" data-previous="ropro-verification-emoji-5" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<span style="margin:2.5px;">-</span>
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-7" name="ropro-verification-emoji-7" data-next="ropro-verification-emoji-8" data-previous="ropro-verification-emoji-6" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-8" name="ropro-verification-emoji-8" data-next="ropro-verification-emoji-9" data-previous="ropro-verification-emoji-7" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+						<input class="ropro-code-entry" type="text" id="ropro-verification-emoji-9" name="ropro-verification-emoji-9" data-next="none" data-previous="ropro-verification-emoji-8" placeholder="🤍" style="height:36px;width:36px;padding:5px;border-radius:10px;margin:2px;text-align:center;border:1px solid #636363;">
+					</form>
+					<div class="ropro-ingame-verification-message" style="text-align:center;font-size:14px;margin-top:15px;font-weight:500;"></div>
+				</div>
+				<div style="padding:12px;border-radius:10px;margin:auto;width:330px;margin-top:15px;background-color:#191B1D;">
+					<div><p style="font-size:15px;text-align:center;" data-i18n-rich="options.modal.verification.instructions"></p></div>
+				</div>
+				<a href="https://www.roblox.com/games/16699976687/" target="_blank" rel="noopener noreferrer" style="display:block;width:330px;margin:8px auto 0 auto;"><button style="border:none;background-color:#0084DC;border-radius:10px;height:45px;width:100%;cursor:pointer;"><img src="./images/play.svg" class="ropro-play-button-image"></button></a>
+			</div>
+		</div>
+	</div>
+		<div class="ui inverted modal most_popular_sort_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.mostPopularSort.bullet1"></li><li data-i18n-rich="options.modal.mostPopularSort.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal most_played_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.mostPlayed.bullet1"></li><li data-i18n-rich="options.modal.mostPlayed.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal hide_private_servers_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.hidePrivateServers.bullet1"></li><li data-i18n-rich="options.modal.hidePrivateServers.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal experience_quick_play_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.experienceQuickPlay.bullet1"></li><li data-i18n-rich="options.modal.experienceQuickPlay.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal experience_quick_search_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src='' title='ropro_search_v2.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.experienceQuickSearch.bullet1"></li><li data-i18n-rich="options.modal.experienceQuickSearch.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal server_filters_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src='' title='server_filters_panel.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.serverFilters.bullet1"></li><li data-i18n-rich="options.modal.serverFilters.bullet2"></li><li data-i18n-rich="options.modal.serverFilters.bullet3"></li></ul></div></div>
+		<div class="ui inverted modal avatar_editor_changes_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src='' title='avatar_edited_changes_modal.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.avatarEditorChanges.bullet1"></li><li data-i18n-rich="options.modal.avatarEditorChanges.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal more_playtime_sorts_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.morePlaytimeSorts.bullet1"></li><li data-i18n-rich="options.modal.morePlaytimeSorts.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal more_mutuals_modal" style="background:#3A3F44!important;width:443px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.moreMutuals.bullet1"></li><li data-i18n-rich="options.modal.moreMutuals.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal sandbox_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.sandbox.bullet1"></li><li data-i18n-rich="options.modal.sandbox.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal genre_filter_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='genre_search_image.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.genreFilter.bullet1"></li><li data-i18n-rich="options.modal.genreFilter.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal server_invite_links_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.serverInviteLinks.bullet1"></li><li data-i18n-rich="options.modal.serverInviteLinks.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal most_recent_server_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.mostRecentServer.bullet1"></li><li data-i18n-rich="options.modal.mostRecentServer.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal random_server_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.randomServer.bullet1"></li><li data-i18n-rich="options.modal.randomServer.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal popular_today_modal" style="background:#3A3F44!important;width:430px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.popularToday.bullet1"></li><li data-i18n-rich="options.modal.popularToday.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal mutual_friends_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.mutualFriends.bullet1"></li><li data-i18n-rich="options.modal.mutualFriends.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal ropro_reputation_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='reputation.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.roproReputation.bullet1"></li><li data-i18n-rich="options.modal.roproReputation.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal last_online_modal" style="background:#3A3F44!important;width:760px;"><div style="background:#3A3F44!important;" class="content"><div style='font-size:18px;font-family:RalewayBold;text-align:left;margin-bottom:8px;' data-i18n="options.modal.lastOnline.title"></div><p style='margin-top:0px;margin-bottom:8px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.45em;' data-i18n="options.modal.lastOnline.body"></p><br><ul style='margin:0px;padding-left:18px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.45em;'><li style='margin-bottom:8px;' data-i18n="options.modal.lastOnline.bullet1"></li><li style='margin-bottom:8px;' data-i18n="options.modal.lastOnline.bullet2"></li><li data-i18n="options.modal.lastOnline.bullet3"></li></ul><img style='width:100%;max-width:720px;border-radius:8px;border:1px solid #54585D;margin-top:8px;' src='' alt='' data-i18n-alt="options.modal.lastOnline.imageAlt"></div></div>
+		<div class="ui inverted modal quick_decline_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.quickDecline.bullet1"></li><li data-i18n-rich="options.modal.quickDecline.bullet2"></li><li data-i18n-rich="options.modal.quickDecline.bullet3"></li></ul></div></div>
+		<div class="ui inverted modal quick_cancel_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.quickCancel.bullet1"></li><li data-i18n-rich="options.modal.quickCancel.bullet2"></li><li data-i18n-rich="options.modal.quickCancel.bullet3"></li></ul></div></div>
+	<div class="ui inverted modal more_trade_panel_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.moreTradePanel.bullet1"></li><li data-i18n-rich="options.modal.moreTradePanel.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal trade_panel_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradePanel.bullet1"></li><li data-i18n-rich="options.modal.tradePanel.bullet2"></li><li data-i18n-rich="options.modal.tradePanel.bullet3"></li></ul></div></div>
+	<div class="ui inverted modal item_info_card_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.itemInfoCard.bullet1"></li><li data-i18n-rich="options.modal.itemInfoCard.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_age_modal" style="background:#3A3F44!important;width:343px;"><div style="background:#3A3F44!important;" class="content"><img style='width:300px;' src='' title='trade_history_image.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeAge.bullet1"></li><li data-i18n-rich="options.modal.tradeAge.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal link_discord_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.linkDiscord.bullet1"></li><li data-i18n-rich="options.modal.linkDiscord.bullet2"></li><li data-i18n-rich="options.modal.linkDiscord.bullet3"></li><li data-i18n-rich="options.modal.linkDiscord.bullet4"></li></ul></div></div>
+	<div class="ui inverted modal profile_discord_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.profileDiscord.bullet1"></li><li data-i18n-rich="options.modal.profileDiscord.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_offers_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='trade_board_plus.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeOffers.bullet1"></li><li data-i18n-rich="options.modal.tradeOffers.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_offers_rex_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='post_trade_board.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeOffersRex.bullet1"></li><li data-i18n-rich="options.modal.tradeOffersRex.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_board_more_options_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='trade_board_more_options.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeBoardMoreOptions.bullet1"></li><li data-i18n-rich="options.modal.tradeBoardMoreOptions.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal profile_value_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.profileValue.bullet1"></li><li data-i18n-rich="options.modal.profileValue.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal projected_item_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.projectedItem.bullet1"></li><li data-i18n-rich="options.modal.projectedItem.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal quick_trade_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.quickTrade.bullet1"></li><li data-i18n-rich="options.modal.quickTrade.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal hide_serials_modal" style="background:#3A3F44!important;width:343px;"><div style="background:#3A3F44!important;" class="content"><img style='width:300px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.hideSerials.bullet1"></li><li data-i18n-rich="options.modal.hideSerials.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal premium_server_filters_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='new_server_filters_icon.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.premiumServerFilters.bullet1"></li><li data-i18n-rich="options.modal.premiumServerFilters.bullet2"></li><li data-i18n-rich="options.modal.premiumServerFilters.bullet3"></li><li data-i18n-rich="options.modal.premiumServerFilters.bullet4"></li><li data-i18n-rich="options.modal.premiumServerFilters.bullet5"></li></ul></div></div>
+		<div class="ui inverted modal premium_server_card_info_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.premiumServerCardInfo.bullet1"></li><li data-i18n-rich="options.modal.premiumServerCardInfo.bullet2"></li><li data-i18n-rich="options.modal.premiumServerCardInfo.bullet3"></li><li data-i18n-rich="options.modal.premiumServerCardInfo.bullet4"></li><li data-i18n-rich="options.modal.premiumServerCardInfo.bullet5"></li></ul></div></div>
+	<div class="ui inverted modal theme_color_adjustments_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.themeColorAdjustments.bullet1"></li><li data-i18n-rich="options.modal.themeColorAdjustments.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal live_like_counter_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.liveLikeCounter.bullet1"></li><li data-i18n-rich="options.modal.liveLikeCounter.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal animated_profile_themes_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.animatedProfileThemes.bullet1"></li><li data-i18n-rich="options.modal.animatedProfileThemes.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal sandbox_outfits_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.sandboxOutfits.bullet1"></li><li data-i18n-rich="options.modal.sandboxOutfits.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal sandbox_bundles_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.sandboxBundles.bullet1"></li><li data-i18n-rich="options.modal.sandboxBundles.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_value_demand_modal" style="background:#3A3F44!important;width:330px;"><div style="background:#3A3F44!important;" class="content"><img style='width:300px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeValueDemand.bullet1"></li><li data-i18n-rich="options.modal.tradeValueDemand.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal trade_calculator_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeCalculator.bullet1"></li><li data-i18n-rich="options.modal.tradeCalculator.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal item_value_demand_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.itemValueDemand.bullet1"></li><li data-i18n-rich="options.modal.itemValueDemand.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal projected_trade_modal" style="background:#3A3F44!important;width:330px;"><div style="background:#3A3F44!important;" class="content"><img style='width:300px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.projectedTrade.bullet1"></li><li data-i18n-rich="options.modal.projectedTrade.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal embedded_roli_item_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.embeddedRoliItem.bullet1"></li><li data-i18n-rich="options.modal.embeddedRoliItem.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal embedded_roli_user_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.embeddedRoliUser.bullet1"></li><li data-i18n-rich="options.modal.embeddedRoliUser.bullet2"></li></ul></div></div>
+		<div class="ui inverted modal ropro_trade_offers_value_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src='' title='trade_board_integrated_value_calculation.png'><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.roproTradeOffersValue.bullet1"></li><li data-i18n-rich="options.modal.roproTradeOffersValue.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal live_playing_visit_count_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.livePlayingVisitCount.bullet1"></li><li data-i18n-rich="options.modal.livePlayingVisitCount.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal trade_preview_modal" style="background:#3A3F44!important;width:275px;"><div style="background:#3A3F44!important;" class="content"><img style='width: 250px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradePreview.bullet1"></li><li data-i18n-rich="options.modal.tradePreview.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal quick_item_search_modal" style="background:#3A3F44!important;width:430px;"><div style="background:#3A3F44!important;" class="content"><img style='width:400px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.quickItemSearch.bullet1"></li><li data-i18n-rich="options.modal.quickItemSearch.bullet2"></li></ul></div></div>
+	<div class="ui inverted modal trade_notifier_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.tradeNotifier.bullet1"></li><li data-i18n-rich="options.modal.tradeNotifier.bullet2"></li><li data-i18n-rich="options.modal.tradeNotifier.bullet3"></li></ul></div></div>
+	<div class="ui inverted modal trade_notifier_setup_guide_modal" style="background:#3A3F44!important;width:420px;"><div style="background:#3A3F44!important;" class="content"><div style='font-size:18px;font-family:RalewayBold;text-align:left;' data-i18n="options.modal.tradeNotifierSetup.title"></div><p style='margin-top:8px;margin-bottom:8px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.45em;' data-i18n="options.modal.tradeNotifierSetup.body"></p><ol style='margin:0px;padding-left:18px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.5em;'><li style='margin-bottom:10px;'><span data-i18n="options.modal.tradeNotifierSetup.step1"></span><div style='margin-top:6px;'><img style='width:100%;max-width:360px;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid #54585D;' src='./images/trade_notifier_device_notifications.svg' alt='' data-i18n-alt="options.modal.tradeNotifierSetup.imageAlt1"></div></li><li><span data-i18n="options.modal.tradeNotifierSetup.step2"></span><div style='margin-top:6px;'><img style='width:100%;max-width:360px;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid #54585D;' src='./images/trade_notifier_focus_dnd.svg' alt='' data-i18n-alt="options.modal.tradeNotifierSetup.imageAlt2"></div></li></ol></div></div>
+	<div class="ui inverted modal suspected_bot_badges_modal" style="background:#3A3F44!important;width:760px;"><div style="background:#3A3F44!important;" class="content"><div style='font-size:18px;font-family:RalewayBold;text-align:left;margin-bottom:8px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><p style='margin-top:0px;margin-bottom:8px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.45em;' data-i18n="options.modal.suspectedBotBadges.intro"></p><br><ul style='margin:0px;padding-left:18px;font-size:13px;font-family:RalewayMedium;text-align:left;line-height:1.45em;'><li style='margin-bottom:8px;' data-i18n="options.modal.suspectedBotBadges.bullet1"></li><li style='margin-bottom:8px;' data-i18n="options.modal.suspectedBotBadges.bullet2"></li><li data-i18n="options.modal.suspectedBotBadges.bullet3"></li></ul><img style='width:100%;max-width:720px;border-radius:8px;border:1px solid #54585D;margin-top:8px;' src='./images/suspected_bot_badges_toggle_sample.png' alt='' data-i18n-alt="options.modal.suspectedBotBadges.imageAlt"></div></div>
+	<div class="ui inverted modal autodecline_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.autodecline.bullet1"></li><li data-i18n-rich="options.modal.autodecline.bullet2"></li><li data-i18n-rich="options.modal.autodecline.bullet3"></li></ul></div></div>
+	<div class="ui inverted modal outbound_protection_modal" style="background:#3A3F44!important;width:543px;"><div style="background:#3A3F44!important;" class="content"><img style='width:500px;' src=''><br><div style='float:left;font-size:20px;font-family:RalewayBold;margin-top:10px;'><span data-i18n="options.modal.featureDetailsTitle"></span></div><br><br><ul style='float:left;font-size:15px;font-family:RalewayMedium;text-align:left;line-height:1.5em;margin-top:10px;'><li data-i18n-rich="options.modal.outboundProtection.bullet1"></li><li data-i18n-rich="options.modal.outboundProtection.bullet2"></li><li data-i18n-rich="options.modal.outboundProtection.bullet3"></li></ul></div></div>
+		<div class="ui inverted modal ropro-support-modal bug_report_modal">
+			<div class="content">
+				<div class='ropro-support-modal-title' data-i18n="options.modal.bugReport.title"></div>
+				<div class='ropro-support-modal-body'>
+					<p class='ropro-support-modal-note' data-i18n="options.modal.bugReport.note"></p>
+					<p class='ropro-support-modal-note ropro-support-modal-vpn-note'>
+						<span class='ropro-support-vpn-info' aria-hidden='true'>&#9432;</span>
+						<strong data-i18n="options.modal.bugReport.vpnNoteTitle"></strong>
+						<span data-i18n="options.modal.bugReport.vpnNote"></span>
+					</p>
+					<div class='ropro-support-modal-field'>
+						<label class='ropro-support-modal-label' for='bugReportFeature' data-i18n="options.modal.bugReport.featureLabel"></label>
+						<select id='bugReportFeature' class='ropro-support-modal-input'>
+							<option value='general' data-i18n="options.modal.bugReport.feature.general"></option>
+							<option value='trading' data-i18n="options.modal.bugReport.feature.trading"></option>
+							<option value='profile' data-i18n="options.modal.bugReport.feature.profile"></option>
+							<option value='themes' data-i18n="options.modal.bugReport.feature.themes"></option>
+							<option value='sandbox' data-i18n="options.modal.bugReport.feature.sandbox"></option>
+							<option value='game_servers' data-i18n="options.modal.bugReport.feature.gameServers"></option>
+							<option value='subscription' data-i18n="options.modal.bugReport.feature.subscription"></option>
+						</select>
+					</div>
+					<div class='ropro-support-modal-field'>
+						<label class='ropro-support-modal-label' for='bugReportDescription' data-i18n="options.modal.bugReport.descriptionLabel"></label>
+						<textarea id='bugReportDescription' class='ropro-support-modal-input' rows='4' maxlength='600' placeholder="" data-i18n-placeholder="options.modal.bugReport.descriptionPlaceholder"></textarea>
+						<div id='bugReportDescriptionCounter' class='ropro-support-modal-counter'>0/600</div>
+					</div>
+					<div class='ropro-support-modal-field'>
+						<label class='ropro-support-modal-label' for='bugReportSteps' data-i18n="options.modal.bugReport.stepsLabel"></label>
+						<textarea id='bugReportSteps' class='ropro-support-modal-input' rows='5' maxlength='900' placeholder="" data-i18n-placeholder="options.modal.bugReport.stepsPlaceholder"></textarea>
+						<div id='bugReportStepsCounter' class='ropro-support-modal-counter'>0/900</div>
+					</div>
+				</div>
+				<div class='ropro-support-modal-footer'>
+					<button id='submitBugReport' class='ui button ropro-support-submit-button' data-i18n="options.modal.bugReport.submit"></button>
+					<p id='bugReportStatus' class='ropro-support-status' aria-live='polite'></p>
+					<span id='bugReportReference' class='ropro-support-reference' style='display:none;'>
+						<span class='ropro-support-reference-id'></span>
+						<button class='ropro-support-reference-copy' aria-label="" title="" data-i18n-aria-label="options.modal.bugReport.copyAriaLabel" data-i18n-title="options.modal.bugReport.copyTitle">
+							<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/></svg>
+						</button>
+					</span>
+					<p class='ropro-support-disclosure' data-i18n="options.modal.bugReport.disclosure"></p>
+				</div>
+			</div>
+		</div>
+		<div class="ui inverted modal ropro-support-modal feature_request_modal">
+			<div class="content">
+				<div class='ropro-support-modal-title' data-i18n="options.modal.featureRequest.title"></div>
+				<div class='ropro-support-modal-body'>
+					<p class='ropro-support-modal-note' data-i18n="options.modal.featureRequest.note"></p>
+					<div class='ropro-support-modal-field'>
+						<label class='ropro-support-modal-label' for='featureRequestIdea' data-i18n="options.modal.featureRequest.ideaLabel"></label>
+						<textarea id='featureRequestIdea' class='ropro-support-modal-input' rows='4' maxlength='600' placeholder="" data-i18n-placeholder="options.modal.featureRequest.ideaPlaceholder"></textarea>
+						<div id='featureRequestIdeaCounter' class='ropro-support-modal-counter'>0/600</div>
+					</div>
+					<div class='ropro-support-modal-field'>
+						<label class='ropro-support-modal-label' for='featureRequestReason' data-i18n="options.modal.featureRequest.reasonLabel"></label>
+						<textarea id='featureRequestReason' class='ropro-support-modal-input' rows='5' maxlength='900' placeholder="" data-i18n-placeholder="options.modal.featureRequest.reasonPlaceholder"></textarea>
+						<div id='featureRequestReasonCounter' class='ropro-support-modal-counter'>0/900</div>
+					</div>
+				</div>
+				<div class='ropro-support-modal-footer'>
+					<p id='featureRequestStatus' class='ropro-support-status' aria-live='polite'></p>
+					<span id='featureRequestReference' class='ropro-support-reference' style='display:none;'>
+						<span class='ropro-support-reference-id'></span>
+						<button class='ropro-support-reference-copy' aria-label="" title="" data-i18n-aria-label="options.modal.bugReport.copyAriaLabel" data-i18n-title="options.modal.bugReport.copyTitle">
+							<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/></svg>
+						</button>
+					</span>
+					<button id='submitFeatureRequest' class='ui button ropro-support-submit-button' data-i18n="options.modal.featureRequest.submit"></button>
+				</div>
+			</div>
+		</div>
+
+    <div class="bodycontent">
+		<a href="https://ropro.io#rex" target="_blank" id="freeTrialBar" style="margin-left:5px;float:left;display: none; width: 70%; top: 0px; z-index: 1000; margin-bottom: 10px; background-color: rgb(209, 163, 0) !important;" class="ui yellow label"></a>
+		<a href="https://ropro.io#plus" target="_blank" id="upgradeTrialBar" style="margin-left:-10px!important;display: none; width: 25%; top: 0px; z-index: 1000; margin-bottom: 10px;" class="ui blue label" data-i18n="options.header.upgradeNow"></a>
+		<a href="https://ropro.io#rex" target="_blank" id="freeTrialInfo" style="margin-left: 5px; display:none; width: 96%; top: 0px; z-index: 1000; margin-bottom: 15px; background-color: rgb(209, 163, 0) !important;" class="ui yellow label" data-i18n="options.header.trialExpiresInfo"></a>
+		<div class="" style="position:relative;display:flow-root;min-height:296px;">
+		<div style="position:absolute;left:20px;top:-10px;">
+			<a href="https://ropro.io" target="_blank"><image style="margin-top:10px;width:200px;" src="./images/ropro_logo_small.png"></a>
+			<br>
+			<p id="settingsText" class="whitefont" style="font-size:20px;" data-i18n="options.header.settings"></p>
+			<div id="reloadExtension" style="font-size:14px;margin-top:22px;cursor:pointer;text-align:center;"><img src="./images/reload.png" style="margin-bottom:-3px;margin-right:5px;width:15px;filter:invert(1);"><span data-i18n="options.header.reloadExtension"></span></div>
+			<div id="clearExtensionCache" style="font-size:14px;margin-top:28px;cursor:pointer;color:#ff6b6b;text-align:center;"><img src="./images/reload.png" style="margin-bottom:-3px;margin-right:5px;width:15px;filter:brightness(0) invert(1);"><span data-i18n="options.header.clearCache"></span></div>
+			<div id="errorCountLink" style="display:none;font-size:14px;margin-top:28px;cursor:pointer;color:#aaa;text-align:center;">
+				<span style="color:#e74c3c;">&#9679;</span> <span id="errorCountLinkText">0 errors</span>
+			</div>
+		</div>
+		<div class="ui raised segment" style="background:#3A3F44!important;width:260px;margin:-6px 0 0 auto;padding:2px 0 0;">
+			<div style="float:left;width:100px;margin:0 0 4px 28px;">
+				<img id="userIcon" width="80px" src="/images/ropro_icon_animated.webp">
+				<br>
+				<p id="usernameText" style="font-size:12px;font-family:RalewayBold;" data-i18n="common.loading"></p>
+			</div>
+			<div style="float:left;width:100px;margin-bottom:4px;">
+				<img id="subscriptionIcon" width="80px" src="/images/ropro_icon_animated.webp">
+				<br>
+				<p id="subscriptionTier" style="font-size:12px;font-family:RalewayBold;" data-i18n="common.loading"></p>
+			</div>
+			<div style="clear:both;width:208px;min-height:190px;margin:0 auto 0 30px;display:grid;align-content:start;grid-template-columns:repeat(2,100px);grid-column-gap:8px;grid-row-gap:8px;">
+				<a href="https://ropro.io/subscription" target="_blank">
+					<button style="width:100px;font-size:12px!important;" id="manageSubscription" class="ui primary button ropro-support-launch-button" data-i18n="options.header.manageSubscription"></button>
+				</a>
+				<button style="width:100px;font-size:12px!important;" id="activateSubscription" class="ui green button ropro-support-launch-button ropro-support-launch-button-green" data-i18n="options.header.activateSubscription"></button>
+				<a href="https://ropro.io/support" target="_blank">
+					<button style="width:100px;font-size:12px!important;" id="supportButton" class="ui primary button ropro-support-launch-button" data-i18n="options.header.support"></button>
+				</a>
+				<a href="https://ropro.io/discord" target="_blank">
+					<button style="width:100px;font-size:12px!important;" id="discordButton" class="ui primary button ropro-support-launch-button ropro-support-launch-button-icon">
+						<img style="width:15px;" src="./images/discord.svg" alt="">
+					<span data-i18n="options.header.discord"></span></button>
+				</a>
+				<button style="width:100px;font-size:12px!important;" id="bugReportButton" class="ui primary button ropro-support-launch-button">
+					<img style="width:14px;margin:-3px;margin-right:2px;" src="./images/bug_icon.svg" alt="Bug">
+					<span data-i18n="options.header.bugReport"></span></button>
+				<button style="width:100px;font-size:12px!important;" id="featureRequestButton" class="ui primary button ropro-support-launch-button" data-i18n="options.header.featureRequest"></button>
+				<button style="grid-column:1 / -1;width:100%;font-size:12px!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;" id="languagePickerButton" class="ui primary button ropro-support-launch-button ropro-language-picker-button" data-i18n-aria-label="options.languagePicker.label">
+					<svg style="width:14px;height:14px;flex:0 0 auto;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.2 0 2.3 1.9 2.9 5H9.1C9.7 5.9 10.8 4 12 4zM8.1 9h7.8c.1.9.1 2 .1 3s0 2.1-.1 3H8.1c-.1-.9-.1-2-.1-3s0-2.1.1-3zM4.3 13c-.2-.9-.3-2-.3-3s.1-2.1.3-3h2.1c-.1.9-.1 2-.1 3s0 2.1.1 3H4.3zm5.4 5c-.7-1-1.2-2.4-1.5-4h6.4c-.3 1.6-.8 3-1.5 4h-3.4zm7.4 0h-2.1c.6-1.2 1-2.6 1.2-4h3.1c-.4 1.5-1.2 2.9-2.2 4zm2.6-6h-3.1c0-.9-.1-2-.1-3s.1-2.1.1-3h3.1c.2.9.3 2 .3 3s-.1 2.1-.3 3z"/></svg>
+					<span data-i18n="options.languagePicker.label">Language</span>
+					<span id="languagePickerCurrentLabel" style="font-size:11px;opacity:0.85;">English</span>
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="ui pointing secondary menu inverted">
+	  <a class="active item" data-tab="first" style="flex:1;text-align:center;justify-content:center;"><img src="./images/free_icon.png" style="filter: drop-shadow(2px 2px 2px #363636);width:20px;margin-right:10px;"></img><span data-i18n="options.tab.free"></span></a>
+	  <a class="item" data-tab="second" style="flex:1;text-align:center;justify-content:center;"><img src="./images/plus_icon.png" style="filter: drop-shadow(2px 2px 2px #363636);width:20px;margin-right:10px;"></img><span data-i18n="options.tab.plus"></span></a>
+	  <a class="item" data-tab="third" style="flex:1;text-align:center;justify-content:center;"><img src="./images/rex_icon.png" style="filter: drop-shadow(2px 2px 2px #363636);width:20px;margin-right:10px;"></img><span data-i18n="options.tab.rex"></span></a>
+	</div>
+	<div class="ui top tab segment active tabcontent" data-tab="first">
+		<div class="ui centered grid">
+			<ul style="list-style:none;">
+				<li class="ropro-feature-row">
+					<p class="generalFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.general"></p>
+					</li>
+				  <li class="restricted ropro-feature-row">
+				  <p class="ropro-feature-label"><span data-i18n="options.feature.showDiscordOnProfiles.label"></span><a class="featurePreview" modal="profile_discord"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				  <div id="linkedDiscord" class="ui fitted toggle checked checkbox ropro-feature-control">
+					<input type="checkbox" checked="">
+					<label></label>
+				  </div>
+				  </li>
+				  <li id="linkDiscordRow" class="restricted ropro-feature-row" style="display:none;">
+				  <p class="ropro-feature-label"><span data-i18n="options.feature.linkDiscordUsername.label"></span><a class="featurePreview" modal="link_discord"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				  <div id="discordInput" class="ui action input ropro-feature-control">
+					  <input style="width:160px;" id="discordValue" type="text" placeholder="" data-i18n-placeholder="options.feature.linkDiscordUsername.placeholder">
+					  <button style="padding:5px;" id="saveDiscord" class="ui small primary button" data-i18n="common.save"></button>
+					</div>
+				  </li>
+			  <li class="ropro-feature-row">
+			  <p class="ropro-feature-label"><span data-i18n="options.feature.avatarSandbox.label"></span><a class="featurePreview" modal="sandbox"><img style="width:20px;" src="./images/info.png"></img></a></p>
+			  <div id="sandbox" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+				<input type="checkbox" checked="">
+				<label></label>
+			  </div>
+			  </li>
+			  <li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.avatarEditorChanges.label"></span><a class="featurePreview" modal="avatar_editor_changes"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="avatarEditorChanges" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+				  <input type="checkbox" checked="">
+				  <label></label>
+				</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.experienceQuickPlay.label"></span><a class="featurePreview" modal="experience_quick_play"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="experienceQuickPlay" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+					</li>
+				<li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.roproSearch.label"></span><a class="featurePreview" modal="experience_quick_search"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="experienceQuickSearch" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+					</li>
+			  <li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.mostPlayedGames.label"></span><a class="featurePreview" modal="most_played"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="mostPlayedGames" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+				  <input type="checkbox" checked="">
+				  <label></label>
+				</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.playtimeTracking.label"></span><a class="featurePreview" modal="playtime_tracking"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="playtimeTracking" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.roproShuffle.label"></span></p>
+					<div id="roproShuffle" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.serverFilters.label"></span><a class="featurePreview" modal="server_filters"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="serverFilters" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.serverInviteLinks.label"></span><a class="featurePreview" modal="server_invite_links"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="serverInviteLinks" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.mostRecentServer.label"></span><a class="featurePreview" modal="most_recent_server"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="mostRecentServer" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.randomServer.label"></span><a class="featurePreview" modal="random_server"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="randomServer" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+					  <input type="checkbox" checked="">
+					  <label></label>
+					</div>
+				</li>
+					  <li id="lastOnlinePrivacyRow" class="ropro-feature-row" inert>
+						<p class="ropro-feature-label"><span data-i18n="options.feature.lastOnlinePrivacy.label"></span><a class="featurePreview" modal="last_online"><img style="width:20px;" src="./images/info.png"></img></a></p>
+						<div id="lastOnlinePrivacy" class="ui fitted toggle checkbox ropro-feature-control">
+						  <input type="checkbox">
+						  <label></label>
+						</div>
+						</li>
+				  <li class="ropro-feature-row">
+				  <p class="ropro-feature-label"><span data-i18n="options.feature.experienceGenreFilters.label"></span><a class="featurePreview" modal="genre_filter"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				  <div id="genreFilters" class="ui fitted toggle checked checkbox ropro-feature-control">
+					<input type="checkbox" checked="">
+				<label></label>
+			  </div>
+			  </li>
+			  <li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.popularToday.label"></span><a class="featurePreview" modal="popular_today"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="popularToday" class="ui fitted toggle checked checkbox ropro-feature-control">
+				  <input type="checkbox" checked="">
+				  <label></label>
+				</div>
+				</li>
+			  <li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.mutualFriends.label"></span><a class="featurePreview" modal="mutual_friends"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="mutualFriends" class="ui fitted toggle checked checkbox ropro-feature-control">
+				  <input type="checkbox" checked="">
+				  <label></label>
+				</div>
+				</li>
+			  <li class="ropro-feature-row">
+			  <p class="ropro-feature-label"><span data-i18n="options.feature.roproReputationOnProfiles.label"></span><a class="featurePreview" modal="ropro_reputation"><img style="width:20px;" src="./images/info.png"></img></a></p>
+			  <div id="reputation" class="ui fitted toggle checked checkbox ropro-feature-control">
+				<input type="checkbox" checked="">
+				<label></label>
+			  </div>
+			  </li>
+				<li class="restricted ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.roproBadge.label"></span></p>
+					<div id="roproBadge" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+					</li>
+			  <li class="restricted ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.roproIconOnNavbar.label"></span></p>
+				<div id="roproIcon" class="ui fitted toggle checked checkbox ropro-feature-control">
+				  <input type="checkbox" checked="">
+				  <label></label>
+				</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.privateServerToggleEnabled.label"></span><a class="featurePreview" modal="hide_private_servers"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="privateServerToggleEnabled" value = 1 class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+			  	<li class="ropro-feature-row">
+					<p class="tradingFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.trading"></p>
+					</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.tradeAgeOnSidebar.label"></span><a class="featurePreview" modal="trade_age"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeAge" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+					<label></label>
+				</div>
+			</li>
+			<li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.quickDecline.label"></span><a class="featurePreview" modal="quick_decline"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="quickDecline" class="ui fitted toggle checked checkbox ropro-feature-control">
+					<input type="checkbox" checked="">
+					<label></label>
+				</div>
+			</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.quickCancel.label"></span><a class="featurePreview" modal="quick_cancel"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="quickCancel" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.projectedWarningsItemPage.label"></span><a class="featurePreview" modal="projected_item"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="projectedWarningItemPage" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+			<li class="ropro-feature-row" style="display:none;">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.quickTradeResellers.label"></span><a class="featurePreview" modal="quick_trade"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="quickTradeResellers" class="ui fitted toggle checked checkbox ropro-feature-control">
+					<input type="checkbox" checked="">
+					<label></label>
+				</div>
+			</li>
+			<li class="ropro-feature-row">
+				<p class="ropro-feature-label"><span data-i18n="options.feature.hideSerialsToggle.label"></span><a class="featurePreview" modal="hide_serials"><img style="width:20px;" src="./images/info.png"></img></a></p>
+				<div id="hideSerials" class="ui fitted toggle checked checkbox ropro-feature-control">
+					<input type="checkbox" checked="">
+					<label></label>
+				</div>
+			</li>
+			</ul>
+		</div>
+	</div>
+	<div class="ui top tab segment tabcontent" data-tab="second" inert>
+		<div class="ui centered grid">
+			<ul style="list-style:none;">
+				<li style="display:none;" id="standardTierUpgrade"><a href="https://ropro.io#plus" target="_blank"><button class="ui primary button"><img style="width:20px;filter: drop-shadow(1px 1px 1px #363636);margin:-3.5px;margin-right:5px;" src="./images/plus_icon.png">
+					<b data-i18n="options.button.upgradeRopro"></b>
+  				</button></a></li>
+				<li class="ropro-feature-row">
+					<p class="generalFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.general"></p>
+					</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.premiumServerFilters.label"></span><a class="featurePreview" modal="premium_server_filters"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="premiumServerFilters" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.premiumServerCardInfo.label"></span><a class="featurePreview" modal="premium_server_card_info"><img style="width:20px;" src="./images/info.png"></a></p>
+					<div id="premiumServerCardInfo" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.themeColorAdjustments.label"></span><a class="featurePreview" modal="theme_color_adjustments"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="themeColorAdjustments" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.liveLikeDislikeCounters.label"></span><a class="featurePreview" modal="live_like_counter"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="liveLikeDislikeFavoriteCounters" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.saveSandboxOutfits.label"></span><a class="featurePreview" modal="sandbox_outfits"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="sandboxOutfits" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.animatedProfileThemes.label"></span><a class="featurePreview" modal="animated_profile_themes"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="animatedProfileThemes" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row" style="display:none;">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.morePlaytimeSorts.label"></span><a class="featurePreview" modal="more_playtime_sorts"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="morePlaytimeSorts" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.moreMutualsFriendsPage.label"></span><a class="featurePreview" modal="more_mutuals"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="moreMutuals" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+					<li class="ropro-feature-row">
+						<p class="tradingFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.trading"></p>
+						</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.roproTradePanel.label"></span><a class="featurePreview" modal="trade_panel"><img style="width:20px;" src="./images/info.png"></img></a></p>
+						<div id="tradePanel" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+						</div>
+					</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.itemInfoCard.label"></span><a class="featurePreview" modal="item_info_card"><img style="width:20px;" src="./images/info.png"></img></a></p>
+						<div id="itemInfoCard" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+						</div>
+					</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.tradeValueCalculator.label"></span><a class="featurePreview" modal="trade_calculator"><img style="width:20px;" src="./images/info.png"></img></a></p>
+						<div id="tradeValueCalculator" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.tradeDemandRatingCalculator.label"></span><a class="featurePreview" modal="trade_calculator"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeDemandRatingCalculator" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.individualItemValues.label"></span><a class="featurePreview" modal="trade_value_demand"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeItemValue" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.individualItemDemands.label"></span><a class="featurePreview" modal="trade_value_demand"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeItemDemand" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.winLossDisplay.label"></span></p>
+						<div id="winLossDisplay" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.valuesDemandsItemPage.label"></span><a class="featurePreview" modal="item_value_demand"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="itemPageValueDemand" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.projectedWarningsTradePage.label"></span><a class="featurePreview" modal="projected_trade"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradePageProjectedWarning" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.embeddedRolimonsItemLinks.label"></span><a class="featurePreview" modal="embedded_roli_item"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="embeddedRolimonsItemLink" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.embeddedRolimonsUserLinks.label"></span><a class="featurePreview" modal="embedded_roli_user"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="embeddedRolimonsUserLink" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.tradeBoardPage.label"></span><a class="featurePreview" modal="trade_offers"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeOffersPage" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				</ul>
+			</div>
+		</div>
+	<div class="ui top tab segment tabcontent" data-tab="third" inert>
+		<div class="ui centered grid">
+			<ul style="list-style:none;">
+				<li style="display:none;" id="proTierUpgrade"><a href="https://ropro.io#rex" target="_blank"><button class="ui primary button"><img style="width:20px;filter: drop-shadow(1px 1px 1px #363636);margin:-3.5px;margin-right:5px;" src="./images/rex_icon.png">
+					<b data-i18n="options.button.upgradeRopro"></b>
+  				</button></a></li>
+				<li class="ropro-feature-row">
+					<p class="generalFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.general"></p>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.liveVisitsCounter.label"></span><a class="featurePreview" modal="live_playing_visit_count"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="liveVisits" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.livePlayersCounter.label"></span><a class="featurePreview" modal="live_playing_visit_count"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="livePlayers" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.viewAccountValueOnProfiles.label"></span><a class="featurePreview" modal="profile_value"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="profileValue" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="tradingFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.trading"></p>
+				</li>
+						<li class="ropro-feature-row">
+							<p class="ropro-feature-label"><span data-i18n="options.feature.moreTradePanelButtons.label"></span><a class="featurePreview" modal="more_trade_panel"><img style="width:20px;" src="./images/info.png"></img></a></p>
+							<div id="moreTradePanel" class="ui fitted toggle checked checkbox ropro-feature-control">
+								<input type="checkbox" checked="">
+								<label></label>
+							</div>
+						</li>
+						<li class="ropro-feature-row">
+							<p class="ropro-feature-label"><span data-i18n="options.feature.tradeBoardPosting.label"></span><a class="featurePreview" modal="trade_offers_rex"><img style="width:20px;" src="./images/info.png"></img></a></p>
+							<div id="tradeOffersPost" class="ui fitted toggle checked checkbox ropro-feature-control">
+								<input type="checkbox" checked="">
+							<label></label>
+						</div>
+					</li>
+						<li class="ropro-feature-row">
+							<p class="ropro-feature-label"><span data-i18n="options.feature.tradeBoardMoreOptions.label"></span><a class="featurePreview" modal="trade_board_more_options"><img style="width:20px;" src="./images/info.png"></img></a></p>
+							<div id="tradeOffersWishlist" class="ui fitted toggle checked checkbox ropro-feature-control">
+								<input type="checkbox" checked="">
+								<label></label>
+							</div>
+						</li>
+						<li class="ropro-feature-row">
+							<p class="ropro-feature-label"><span data-i18n="options.feature.tradeBoardValueCalculations.label"></span><a class="featurePreview" modal="ropro_trade_offers_value"><img style="width:20px;" src="./images/info.png"></img></a></p>
+							<div id="tradeOffersValueCalculator" class="ui fitted toggle checked checkbox ropro-feature-control">
+								<input type="checkbox" checked="">
+								<label></label>
+							</div>
+						</li>
+						<li class="ropro-feature-row">
+							<p class="ropro-feature-label"><span data-i18n="options.feature.tradeWinLossPreview.label"></span><a class="featurePreview" modal="trade_preview"><img style="width:20px;" src="./images/info.png"></img></a></p>
+							<div id="tradePreviews" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.quickItemSearch.label"></span><a class="featurePreview" modal="quick_item_search"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="quickItemSearch" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.tradeNotifier.label"></span><a class="tradeNotifierSetupGuideButton" title="" data-i18n-title="options.button.tradeNotifierNoteTitle" data-i18n="options.button.tradeNotifierNote"></a><a class="featurePreview" modal="trade_notifier"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeNotifier" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+					<li class="ropro-feature-row" style="display:none;">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.hideTradeBotNotifications.label"></span></p>
+						<div id="hideTradeBots" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+						</div>
+					</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.suspectedBotBadges.label"></span><a class="suspectedBotBadgesPreviewButton" style="cursor:pointer;"><img style="width:20px;cursor:pointer;" src="./images/info.png"></img></a></p>
+						<div id="suspectedBotBadges" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+						</div>
+					</li>
+					<li class="ropro-feature-row">
+						<p class="ropro-feature-label"><span data-i18n="options.feature.hideDeclinedNotifications.label"></span></p>
+						<div id="hideDeclinedNotifications" class="ui fitted toggle checked checkbox ropro-feature-control">
+							<input type="checkbox" checked="">
+							<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row" style="display:none;">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.hideOutboundNotifications.label"></span></p>
+					<div id="hideOutboundNotifications" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row" style="display:none;">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.autoDeclineTradeBots.label"></span></p>
+					<div id="autoDeclineTradeBots" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.autoDeclineBadTrades.label"></span><a class="featurePreview" modal="autodecline"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="autoDecline" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label" data-i18n="options.feature.autoDeclineThreshold.label"></p>
+					<select id="declineThreshold" class="ui selection dropdown ropro-feature-control" style="font-size:12px;width:100px;height:33px;">
+						<option value=50 selected data-i18n="options.threshold.loss50"></option>
+						<option value=40 data-i18n="options.threshold.loss40"></option>
+						<option value=30 data-i18n="options.threshold.loss30"></option>
+						<option value=20 data-i18n="options.threshold.loss20"></option>
+						<option value=10 data-i18n="options.threshold.loss10"></option>
+						<option value=0 data-i18n="options.threshold.equal"></option>
+					</select>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="accountSecurityFeatures ropro-feature-label" style="font-size:18px;font-family:RalewayBold;border-bottom: 1px solid white;" data-i18n="options.section.accountSecurity"></p>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label"><span data-i18n="options.feature.outboundTradeProtection.label"></span><a class="featurePreview" modal="outbound_protection"><img style="width:20px;" src="./images/info.png"></img></a></p>
+					<div id="tradeProtection" class="ui fitted toggle checked checkbox ropro-feature-control">
+						<input type="checkbox" checked="">
+						<label></label>
+					</div>
+				</li>
+				<li class="ropro-feature-row">
+					<p class="ropro-feature-label" data-i18n="options.feature.cancelThreshold.label"></p>
+					<select id="cancelThreshold" class="ui selection dropdown ropro-feature-control" style="font-size:12px;width:100px;height:33px;">
+						<option value=50 selected data-i18n="options.threshold.loss50"></option>
+						<option value=40 data-i18n="options.threshold.loss40"></option>
+						<option value=30 data-i18n="options.threshold.loss30"></option>
+						<option value=20 data-i18n="options.threshold.loss20"></option>
+						<option value=10 data-i18n="options.threshold.loss10"></option>
+						<option value=0 data-i18n="options.threshold.equal"></option>
+					</select>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+<div id="errorReportingSection" style="margin-top:20px;padding:15px;background:rgba(255,255,255,0.05);border-radius:8px;">
+  <p style="font-size:18px;font-family:RalewayBold;border-bottom:1px solid white;padding-bottom:5px;margin-bottom:15px;" class="whitefont" data-i18n="options.section.errorReporting"></p>
+
+  <li class="restricted ropro-feature-row" style="list-style:none;">
+    <p class="whitefont ropro-feature-label" data-i18n="options.feature.showErrorNotifications.label"></p>
+    <div id="showErrorNotifications" class="ui fitted toggle checkbox ropro-feature-control">
+      <input type="checkbox">
+      <label></label>
+    </div>
+  </li>
+
+  <div id="errorLogContainer" style="margin-top:15px;">
+    <p class="whitefont" style="font-size:14px;margin-bottom:10px;"><span id="recentErrorsHeading"></span></p>
+    <div id="errorLogTable" style="max-height:300px;overflow-y:auto;font-size:12px;"></div>
+    <div style="margin-top:10px;">
+      <button id="reportBugFromErrorSection" class="ui small blue button" style="margin-right:8px;" data-i18n="options.errorReporting.reportBug"></button>
+      <button id="clearErrorLog" class="ui small button" data-i18n="options.errorReporting.clearLog"></button>
+    </div>
+  </div>
+</div>
+
+		</div>
+
+	  <div id="languagePickerModal" class="ropro-language-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="languagePickerModalTitle">
+		<div class="ropro-language-modal-backdrop" data-close-language-modal></div>
+		<div class="ropro-language-modal-panel">
+		  <div class="ropro-language-modal-header">
+			<h2 id="languagePickerModalTitle" data-i18n="options.languagePicker.modalTitle">Language</h2>
+			<button type="button" class="ropro-language-modal-close" data-close-language-modal aria-label="Close" data-i18n-aria-label="common.close">×</button>
+		  </div>
+		  <p class="ropro-language-modal-banner" data-i18n-rich="options.languagePicker.machineTranslatedBanner">We only translate surfaces Chrome's built-in translation functionality can't reach — this options page and desktop trade notifications.</p>
+		  <p class="ropro-language-modal-tip" data-i18n="options.languagePicker.chromeTranslationTip">For Roblox pages and other extension content, we recommend enabling Chrome's built-in translation to translate everything else on the page.</p>
+		  <div class="ropro-language-modal-search">
+			<input type="search" id="languagePickerSearch" data-i18n-placeholder="options.languagePicker.searchPlaceholder" autocomplete="off" spellcheck="false" />
+		  </div>
+		  <ul class="ropro-language-modal-list" id="languagePickerList" role="listbox" aria-labelledby="languagePickerModalTitle"></ul>
+		</div>
+	  </div>
+
+  </body>
+	  <script src="./js/shared/vendor/intl-messageformat.min.js"></script>
+	  <script src="./js/shared/i18n.js"></script>
+	  <script src="./js/page/options/ui-and-support.js"></script>
+	  <script src="./js/page/options/api-and-verification.js"></script>
+	  <script src="./js/page/options/settings-persistence.js"></script>
+	  <script src="./js/page/options/init.js"></script>
+	  <script src="./js/page/options/languagePicker.js"></script>
+	  <script src="./js/page/globePicker.js"></script>
+	  <footer style="margin-top:20px;width:100%;">
+		<div class="ui divider"></div>
+	<p style="text-align:center;"><a href="https://ropro.io" target="_blank"><img src="./images/ropro_logo.png" style="width:75px;margin-bottom:-13px;margin-right:10px;"></a> | <a style="color:white;margin-left:10px;margin-right:10px;" id="termsOfService" target="_blank" href="https://ropro.io/terms" data-i18n="options.footer.termsOfService"></a> | <a style="color:white;margin-left:10px;margin-right:10px;" target="_blank" id="privacyPolicy" href="https://ropro.io/privacy-policy" data-i18n="options.footer.privacyPolicy"></a> | <a style="color:white;margin-left:10px;margin-right:10px;" id="help" target="_blank" href="https://ropro.io/support" data-i18n="options.footer.help"></a> | <a style="color:white;margin-left:10px;margin-right:10px;" target="_blank" id="subscription" href="https://ropro.io/subscription" data-i18n="options.footer.subscription"></a></p>
+	<p style="text-align:center;">
+	<span id="disclaimer1" data-i18n="options.footer.disclaimer.notAffiliated"></span>
+	<br>
+	<br>
+	<span id="disclaimer3" data-i18n="options.footer.disclaimer.featureAvailability"></span>
+	<br>
+	<br>
+	<span data-i18n="options.footer.copyright"></span> | <a href="mailto:support@ropro.io" style="color:white;">support@ropro.io</a>
+	<br>
+	<br>
+	</p>
+  </footer>
+</html>

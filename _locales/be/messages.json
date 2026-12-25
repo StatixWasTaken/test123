@@ -1,0 +1,161 @@
+{
+   "AnimatedThemes": {
+      "message": "Анімацыйныя тэмы"
+   },
+   "AnimatedThemesAreAvailableForSubscribersOnly": {
+      "message": "Аніміраваныя тэмы даступныя толькі для падпісчыкаў."
+   },
+   "Background": {
+      "message": "Фон"
+   },
+   "ChangeProfileTheme": {
+      "message": "Змена профілю Theme"
+   },
+   "ChooseABackgroundBelow": {
+      "message": "Выберыце фон ніжэй."
+   },
+   "ClickAnItemToUnequipIt": {
+      "message": "Націсніце на элемент, каб адключыць яго."
+   },
+   "CloseOffer": {
+      "message": "Зачыніць"
+   },
+   "CloseProfileThemes": {
+      "message": "Зачыніць"
+   },
+   "Comments": {
+      "message": "Каментары"
+   },
+   "CreateOffer": {
+      "message": "Стварыць прапанову"
+   },
+   "CurrentlyWearing": {
+      "message": "У цяперашні час Нашэнне"
+   },
+   "CustomThemes": {
+      "message": "прыстасаваныя тэмы"
+   },
+   "FastestServers": {
+      "message": "Самыя хуткія серверы"
+   },
+   "MaxPlayers": {
+      "message": "Макс гульцоў"
+   },
+   "MoreFilters": {
+      "message": "Дадатковыя фільтры"
+   },
+   "MyOutfits": {
+      "message": "Мае ўборы"
+   },
+   "NameAndSaveYourOutfit": {
+      "message": "Назавіце і захавайце свой убор."
+   },
+   "NoCommentsYetBeTheFirstToWriteOne": {
+      "message": "Пакуль няма каментароў ... Будзьце першым, каб напісаць адзін!"
+   },
+   "NoTradeOffersForThisItemBeTheFirstToPostOne": {
+      "message": "Няма гандлёвых прапаноў для гэтага тавару ... Апублікуйце першым!"
+   },
+   "OtherRoproUsersWillSeeYourThemeWhenTheyVisitYourProfile": {
+      "message": "Іншыя карыстальнікі RoPro ўбачаць ваш фон, калі наведаюць ваш профіль."
+   },
+   "OutfitCost": {
+      "message": "Outfit Кошт:"
+   },
+   "PleaseConsiderLeavingUsAReview": {
+      "message": "Калі ласка, пакіньце нам агляд!"
+   },
+   "PostComment": {
+      "message": "Пакінуць каментарый"
+   },
+   "PressTheEnterKeyToSubmitOutfitName": {
+      "message": "Націсніце клавішу ўвод, каб прадставіць нарад імя."
+   },
+   "RandomGame": {
+      "message": "Выпадковая гульня"
+   },
+   "RemoveTheme": {
+      "message": "Выдаліць"
+   },
+   "Reputation": {
+      "message": "Рэпутацыя"
+   },
+   "Review": {
+      "message": "Агляд"
+   },
+   "RoProProfileThemes": {
+      "message": "RoPro Профіль Тэмы"
+   },
+   "SaveTheme": {
+      "message": "Захаваць тэму"
+   },
+   "SeeMore": {
+      "message": "Больш падрабязна"
+   },
+   "SuccessfullyCreatedOutfit": {
+      "message": "Паспяхова створаны ўбор."
+   },
+   "ToSubmitACustomThemeForApprovalJoinTheRoProDiscordServer": {
+      "message": "Каб адправіць уласную тэму на зацвярджэнне, далучыцеся да сервера RoPro:"
+   },
+   "TradeOffers": {
+      "message": "Гандлёвыя прапановы"
+   },
+   "Upgrade": {
+      "message": "Палепшыць"
+   },
+   "UpgradeToSaveYourOutfits": {
+      "message": "Абнавіцеся, каб захаваць свае строі!"
+   },
+   "WriteAComment": {
+      "message": "Напішы каментарый!"
+   },
+   "accountSecurityFeatures": {
+      "message": "Асаблівасці бяспекі ўліковага запісу"
+   },
+   "activateSubscription": {
+      "message": "Актывуйце падпіску"
+   },
+   "description": {
+      "message": "Ідэальны інструмент для гульцоў і трэйдараў. RoPro дадае дзясяткі карысных функцый у Roblox."
+   },
+   "disclaimer1": {
+      "message": "RoPro не звязаны з Roblox.com або Rolimons.com"
+   },
+   "disclaimer2": {
+      "message": "Зроблена Dice. Звяжыцеся са мной: dice@ropro.io"
+   },
+   "generalFeatures": {
+      "message": "Агульныя рысы"
+   },
+   "groupFeatures": {
+      "message": "Асаблівасці групы"
+   },
+   "help": {
+      "message": "Дапамажыце"
+   },
+   "manageSubscription": {
+      "message": "Кіраванне падпіскай"
+   },
+   "name": {
+      "message": "RoPro - Палепшыце свой вопыт Roblox"
+   },
+   "privacyPolicy": {
+      "message": "Палітыка прыватнасці"
+   },
+   "settings": {
+      "message": "Налады"
+   },
+   "subscription": {
+      "message": "Падпіска"
+   },
+   "support": {
+      "message": "Падтрымка"
+   },
+   "termsOfService": {
+      "message": "Ўмовы абслугоўвання"
+   },
+   "tradingFeatures": {
+      "message": "Асаблівасці гандлю"
+   }
+}

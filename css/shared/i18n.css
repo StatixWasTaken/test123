@@ -1,0 +1,189 @@
+
+.ropro-language-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  font-family: 'Lato', 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.ropro-language-modal[hidden] {
+  display: none !important;
+}
+.ropro-language-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+.ropro-language-modal-panel {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px;
+  max-width: calc(100vw - 40px);
+  max-height: 80vh;
+  background: #2c3137;
+  color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.ropro-language-modal-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ropro-language-modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-family: 'RalewayBold', 'Raleway', sans-serif;
+  color: inherit;
+}
+.ropro-language-modal-close {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  opacity: 0.75;
+}
+.ropro-language-modal-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+.ropro-language-modal-banner {
+  padding: 10px 20px 6px;
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+}
+.ropro-language-modal-tip {
+  padding: 0 20px 10px;
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: 'Lato', sans-serif;
+}
+.ropro-language-modal-search {
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.ropro-language-modal-search input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.ropro-language-modal-search input:focus {
+  outline: none;
+  border-color: rgba(77, 157, 255, 0.6);
+  background: rgba(0, 0, 0, 0.35);
+}
+.ropro-language-modal-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.ropro-language-modal-option {
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+.ropro-language-modal-option[hidden] {
+  display: none !important;
+}
+.ropro-language-modal-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ropro-language-modal-option[aria-current='true'] {
+  background: rgba(77, 157, 255, 0.18);
+}
+.ropro-language-modal-option[aria-current='true']::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #4d9dff;
+  flex: 0 0 auto;
+}
+.ropro-language-modal-option .ropro-language-native {
+  font-family: var(--ropro-font-stack-native, inherit);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.light-theme .ropro-language-modal-panel {
+  background: #ffffff;
+  color: #1c1f24;
+}
+body.light-theme .ropro-language-modal-search input {
+  background: #f5f5f7;
+  border-color: #dadce0;
+  color: inherit;
+}
+body.light-theme .ropro-language-modal-option:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light-theme .ropro-language-modal-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light-theme .ropro-language-modal-option[aria-current='true'] {
+  background: rgba(77, 157, 255, 0.15);
+}
+
+:root {
+  --ropro-font-stack-latin: 'Lato', 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ropro-font-stack-cjk: 'PingFang SC', 'Hiragino Sans', 'Yu Gothic', 'Malgun Gothic', 'Microsoft YaHei', 'SimSun', 'Noto Sans CJK SC', sans-serif;
+  --ropro-font-stack-arabic: 'Segoe UI', Tahoma, 'Dubai', 'Noto Sans Arabic', sans-serif;
+  --ropro-font-stack-indic: 'Nirmala UI', 'Mangal', 'Lohit Devanagari', 'Noto Sans Devanagari', sans-serif;
+  --ropro-font-stack-bengali: 'Nirmala UI', 'Lohit Bengali', 'Noto Sans Bengali', sans-serif;
+  --ropro-font-stack-tamil: 'Nirmala UI', 'Lohit Tamil', 'Noto Sans Tamil', sans-serif;
+  --ropro-font-stack-telugu: 'Nirmala UI', 'Gautami', 'Noto Sans Telugu', sans-serif;
+  --ropro-font-stack-thai: 'Tahoma', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+  --ropro-font-stack-khmer: 'Leelawadee UI', 'Noto Sans Khmer', sans-serif;
+  --ropro-font-stack-myanmar: 'Myanmar Text', 'Noto Sans Myanmar', sans-serif;
+  --ropro-font-stack-ethiopic: 'Nyala', 'Noto Sans Ethiopic', sans-serif;
+  --ropro-font-stack-georgian: 'Sylfaen', 'Noto Sans Georgian', sans-serif;
+  --ropro-font-stack-sinhala: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+}
+
+body[data-lang='ja'], body[data-lang='ko'], body[data-lang='zh-CN'], body[data-lang='zh-TW'] {
+  font-family: var(--ropro-font-stack-cjk);
+}
+body[data-lang='ar'], body[data-lang='ur'], body[data-lang='fa'], body[data-lang='ps'], body[data-lang='ku'] {
+  font-family: var(--ropro-font-stack-arabic);
+}
+body[data-lang='hi'], body[data-lang='mr'], body[data-lang='ne'] {
+  font-family: var(--ropro-font-stack-indic);
+}
+body[data-lang='bn']    { font-family: var(--ropro-font-stack-bengali); }
+body[data-lang='ta']    { font-family: var(--ropro-font-stack-tamil); }
+body[data-lang='te']    { font-family: var(--ropro-font-stack-telugu); }
+body[data-lang='th']    { font-family: var(--ropro-font-stack-thai); }
+body[data-lang='km']    { font-family: var(--ropro-font-stack-khmer); }
+body[data-lang='my']    { font-family: var(--ropro-font-stack-myanmar); }
+body[data-lang='am']    { font-family: var(--ropro-font-stack-ethiopic); }
+body[data-lang='ka']    { font-family: var(--ropro-font-stack-georgian); }
+body[data-lang='si']    { font-family: var(--ropro-font-stack-sinhala); }

@@ -1,0 +1,161 @@
+{
+   "AnimatedThemes": {
+      "message": "Мавзӯъҳои тасвирӣ"
+   },
+   "AnimatedThemesAreAvailableForSubscribersOnly": {
+      "message": "Мавзӯъҳои мутаҳаррикро танҳо барои муштариён дастрас кардан мумкин аст."
+   },
+   "Background": {
+      "message": "Замина"
+   },
+   "ChangeProfileTheme": {
+      "message": "Мавзӯи профилро тағир диҳед"
+   },
+   "ChooseABackgroundBelow": {
+      "message": "Замина дар зерро интихоб кунед."
+   },
+   "ClickAnItemToUnequipIt": {
+      "message": "Барои ҷудо кардани ҷузъ як ҷузъро клик кунед."
+   },
+   "CloseOffer": {
+      "message": "Пешниҳодҳоро пӯшед"
+   },
+   "CloseProfileThemes": {
+      "message": "Мавзӯъҳои профилро пӯшед"
+   },
+   "Comments": {
+      "message": "Шарҳҳо"
+   },
+   "CreateOffer": {
+      "message": "Эҷод Пешниҳод"
+   },
+   "CurrentlyWearing": {
+      "message": "Айни замон дар тан"
+   },
+   "CustomThemes": {
+      "message": "Мавзӯъҳои фармоишӣ"
+   },
+   "FastestServers": {
+      "message": "Серверҳои зудтарин"
+   },
+   "MaxPlayers": {
+      "message": "Бозингарони Max"
+   },
+   "MoreFilters": {
+      "message": "Филтрҳои бештар"
+   },
+   "MyOutfits": {
+      "message": "Либосҳои ман"
+   },
+   "NameAndSaveYourOutfit": {
+      "message": "Либоси худро номбар кунед ва захира кунед."
+   },
+   "NoCommentsYetBeTheFirstToWriteOne": {
+      "message": "Ҳанӯз шарҳе нест ... Аввалин касе бошед, ки онро нависед!"
+   },
+   "NoTradeOffersForThisItemBeTheFirstToPostOne": {
+      "message": "Ягон пешниҳоди савдо барои ин ашё ... Аваллин касе бошед, ки онро фиристед!"
+   },
+   "OtherRoproUsersWillSeeYourThemeWhenTheyVisitYourProfile": {
+      "message": "Дигар корбарони RoPro ҳангоми ташриф овардан ба профили шумо мавзӯи шуморо хоҳанд дид."
+   },
+   "OutfitCost": {
+      "message": "Арзиши либос:"
+   },
+   "PleaseConsiderLeavingUsAReview": {
+      "message": "Лутфан баррасӣ кардани моро баррасӣ кунед!"
+   },
+   "PostComment": {
+      "message": "Назари худро бинависед"
+   },
+   "PressTheEnterKeyToSubmitOutfitName": {
+      "message": "Барои пешниҳоди номи либос тугмаи дохилро пахш кунед."
+   },
+   "RandomGame": {
+      "message": "Бозии тасодуфӣ"
+   },
+   "RemoveTheme": {
+      "message": "Мавзаро нест кунед"
+   },
+   "Reputation": {
+      "message": "Эътибори"
+   },
+   "Review": {
+      "message": "Шарҳи"
+   },
+   "RoProProfileThemes": {
+      "message": "Мавзӯъҳои профили RoPro"
+   },
+   "SaveTheme": {
+      "message": "Мавзӯро захира кунед"
+   },
+   "SeeMore": {
+      "message": "Дидани бештар"
+   },
+   "SuccessfullyCreatedOutfit": {
+      "message": "Либоси бомуваффақият офарида шудааст."
+   },
+   "ToSubmitACustomThemeForApprovalJoinTheRoProDiscordServer": {
+      "message": "Барои пешниҳоди мавзӯи фармоишӣ барои тасдиқ, ба сервери ихтилофи RoPro ҳамроҳ шавед:"
+   },
+   "TradeOffers": {
+      "message": "Пешниҳодҳои савдо"
+   },
+   "Upgrade": {
+      "message": "Навсозӣ"
+   },
+   "UpgradeToSaveYourOutfits": {
+      "message": "Барои наҷоти либосҳои худ навсозӣ кунед!"
+   },
+   "WriteAComment": {
+      "message": "Назари худро бинависед!"
+   },
+   "accountSecurityFeatures": {
+      "message": "Хусусиятҳои амнияти ҳисоб"
+   },
+   "activateSubscription": {
+      "message": "Обунаро фаъол кунед"
+   },
+   "description": {
+      "message": "Воситаи беҳтарин барои бозигарон ва савдогарон. RoPro ба Roblox даҳҳо хусусиятҳои муфид илова мекунад."
+   },
+   "disclaimer1": {
+      "message": "RoPro бо Roblox.com ё Rolimons.com иртибот надорад"
+   },
+   "disclaimer2": {
+      "message": "Аз ҷониби Dice сохта шудааст.Бо ман тамос гиред: dice@ropro.io"
+   },
+   "generalFeatures": {
+      "message": "Хусусиятҳои умумӣ"
+   },
+   "groupFeatures": {
+      "message": "Хусусиятҳои гурӯҳ"
+   },
+   "help": {
+      "message": "Ёрӣ"
+   },
+   "manageSubscription": {
+      "message": "Обунаро идора кунед"
+   },
+   "name": {
+      "message": "RoPro - Таҷрибаи Roblox худро такмил диҳед"
+   },
+   "privacyPolicy": {
+      "message": "Сиёсати Корбурди Маълумоти Шахсӣ"
+   },
+   "settings": {
+      "message": "Танзимот"
+   },
+   "subscription": {
+      "message": "Обуна"
+   },
+   "support": {
+      "message": "Дастгирӣ"
+   },
+   "termsOfService": {
+      "message": "Шартҳои хидмат"
+   },
+   "tradingFeatures": {
+      "message": "Хусусиятҳои савдо"
+   }
+}
